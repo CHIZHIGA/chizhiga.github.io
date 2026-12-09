@@ -15,10 +15,10 @@ nav:
   - Hobbies: about/hobbies/hobbies.md
   - 技术栈:
     - 机器学习:
-      - 结合可穿戴传感器和环境信标数据，更好地理解患者的生活体验: mk/results/docs/04_Project_Portfolio_CN.md
-      - 肌电信号处理与分类在手势识别领域的应用: mk/results/docs/EMG.md
-      - 可穿戴设备健康监测的信号处理: mk/results/docs/ECG.md
-      - 心电图心律失常分类和心血管疾病分析: mk/results/docs/CW4.md
+      - 1. 结合可穿戴传感器和环境信标数据，更好地理解患者的生活体验: mk/results/docs/04_Project_Portfolio_CN.md
+      - 2. 肌电信号处理与分类在手势识别领域的应用: mk/results/docs/EMG.md
+      - 3. 可穿戴设备健康监测的信号处理: mk/results/docs/ECG.md
+      - 4. 心电图心律失常分类和心血管疾病分析: mk/results/docs/CW4.md
     - 软件工程:  
       - 1. Git: mk/study_records/software_engineering/Git/Git.md
       - 2. GitHub: mk/study_records/software_engineering/Git/GitHub.md
@@ -28,9 +28,9 @@ nav:
       - 6. MySQL: mk/study_records/software_engineering/MySQL/MySQL.md
       - 7. JavaWeb: mk/study_records/software_engineering/JavaWeb/JavaWeb.md
     - 医疗标准:
-      - 医用电气设备基本通用要求: mk/study_records/medical_standards/GB_9706_1.md
-      - 人工智能医疗器械通用要求: mk/study_records/medical_standards/YYT_1833.md
-      - 医疗器械软件生存周期过程: mk/study_records/medical_standards/YYT_0664.md
+      - 1. 医用电气设备基本通用要求: mk/study_records/medical_standards/GB_9706_1.md
+      - 2. 人工智能医疗器械通用要求: mk/study_records/medical_standards/YYT_1833.md
+      - 3. 医疗器械软件生存周期过程: mk/study_records/medical_standards/YYT_0664.md
 
   
   
