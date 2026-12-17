@@ -1,0 +1,2351 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/summit.svg"><title>Library · George</title><script>
+  const html = document.documentElement;
+  html.classList.toggle('dark', sessionStorage.getItem('theme') === 'dark');
+  html.dataset.palette = localStorage.getItem('palette') === 'blue' ? 'blue' : 'purple';
+</script><link rel="stylesheet" href="/_astro/_slug_.DVSAByNG.css">
+<link rel="stylesheet" href="/_astro/_slug_.BuHyW67y.css"></head> <body class="reading" id="top"> <div class="campus"> <header class="frame flex items-center justify-between" data-astro-cid-b3kqd74y> <a class="brand flex items-center gap-2" href="/#home" data-astro-cid-b3kqd74y> <img src="/summit.svg" width="38" height="30" alt="" data-astro-cid-b3kqd74y>George
+</a> <nav id="navigation" aria-label="Navigation" data-astro-cid-b3kqd74y> <a href="/#home" data-zh="首页" data-astro-cid-b3kqd74y>Home</a><a href="/#projects" data-zh="项目" data-astro-cid-b3kqd74y>Projects</a><a href="/notes/" aria-current="location" data-zh="笔记" data-astro-cid-b3kqd74y>Notes</a><a href="/#about" data-zh="关于我" data-astro-cid-b3kqd74y>About</a> </nav> <div class="tools flex items-center" data-astro-cid-b3kqd74y> <a href="https://github.com/CHIZHIGA" aria-label="GitHub" title="GitHub" data-astro-cid-b3kqd74y><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-b3kqd74y="true" class="lucide lucide-github">  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path> <path d="M9 18c-4.51 2-5-2-7-2"></path>  </svg></a> <span class="divider" data-astro-cid-b3kqd74y></span> <button id="language" aria-label="切换到中文" title="中文" data-astro-cid-b3kqd74y>中</button> <button id="palette" aria-label="Theme colour / 主题色" aria-expanded="false" aria-controls="colours" title="Theme colour / 主题色" data-astro-cid-b3kqd74y> <svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-b3kqd74y="true" class="lucide lucide-palette">  <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>  </svg> </button> <div id="colours" hidden data-astro-cid-b3kqd74y> <button data-colour="purple" data-astro-cid-b3kqd74y><i data-astro-cid-b3kqd74y></i><span data-zh="UCL 淡紫" data-astro-cid-b3kqd74y>UCL lilac</span><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="16" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-b3kqd74y="true" class="lucide lucide-check">  <path d="M20 6 9 17l-5-5"></path>  </svg></button> <button data-colour="blue" data-astro-cid-b3kqd74y><i data-astro-cid-b3kqd74y></i><span data-zh="山谷蓝" data-astro-cid-b3kqd74y>Alpine blue</span><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="16" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-b3kqd74y="true" class="lucide lucide-check">  <path d="M20 6 9 17l-5-5"></path>  </svg></button> </div> <button id="theme" aria-label="Night mode / 夜景" aria-pressed="false" title="Day / Night" data-astro-cid-b3kqd74y> <svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-b3kqd74y="true" class="lucide lucide-moon">  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>  </svg><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-b3kqd74y="true" class="lucide lucide-sun">  <circle cx="12" cy="12" r="4"></circle> <path d="M12 2v2"></path> <path d="M12 20v2"></path> <path d="m4.93 4.93 1.41 1.41"></path> <path d="m17.66 17.66 1.41 1.41"></path> <path d="M2 12h2"></path> <path d="M20 12h2"></path> <path d="m6.34 17.66-1.41 1.41"></path> <path d="m19.07 4.93-1.41 1.41"></path>  </svg> </button> <button id="menu" aria-label="Menu / 菜单" aria-controls="navigation" aria-expanded="false" data-astro-cid-b3kqd74y> <svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="23" height="23" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-b3kqd74y="true" class="lucide lucide-menu">  <path d="M4 5h16"></path> <path d="M4 12h16"></path> <path d="M4 19h16"></path>  </svg><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="23" height="23" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" data-astro-cid-b3kqd74y="true" class="lucide lucide-x">  <path d="M18 6 6 18"></path> <path d="m6 6 12 12"></path>  </svg> </button> </div> </header> <script type="module">const e=document.documentElement,i=document.querySelector("#theme"),n=document.querySelector("#language");i.setAttribute("aria-pressed",String(e.classList.contains("dark")));i.onclick=()=>{const t=e.classList.toggle("dark");i.setAttribute("aria-pressed",String(t)),sessionStorage.setItem("theme",t?"dark":"light")};const m=Array.from(document.querySelectorAll("[data-zh]"),t=>({element:t,en:t.textContent,zh:t.dataset.zh}));n.onclick=()=>{const t=e.lang==="en";sessionStorage.setItem("language",t?"zh":"en"),e.lang=t?"zh-CN":"en",n.textContent=t?"EN":"中",n.title=t?"English":"中文",n.setAttribute("aria-label",t?"Switch to English":"切换到中文"),m.forEach(({element:g,en:h,zh:f})=>{g.textContent=t?f:h})};sessionStorage.getItem("language")==="zh"&&n.click();const a=document.querySelector("#menu"),r=document.querySelector("nav"),s=document.querySelector("#palette"),o=document.querySelector("#colours");function c(t){o.hidden=!t,s.setAttribute("aria-expanded",String(t))}const u=o.querySelectorAll("button");function d(){u.forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.colour===e.dataset.palette)))}d();s.onclick=()=>c(o.hidden);u.forEach(t=>{t.onclick=()=>{e.dataset.palette=t.dataset.colour,localStorage.setItem("palette",e.dataset.palette),d(),c(!1),s.focus()}});function l(t){a.setAttribute("aria-expanded",String(t)),r.classList.toggle("open",t)}a.onclick=()=>l(!r.classList.contains("open"));document.addEventListener("click",t=>{s.contains(t.target)||c(!1),a.contains(t.target)||l(!1)});document.addEventListener("keydown",t=>{t.key==="Escape"&&!o.hidden&&(c(!1),s.focus()),t.key==="Escape"&&r.classList.contains("open")&&(l(!1),a.focus())});</script>  <div class="anniversary frame"> <span>UCL <b>200</b></span> <span>1826 — 2026</span> <svg viewBox="0 0 720 106" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"> <defs> <g id="wing"> <path d="M0 102V55h260v47M0 60h260M0 64h260M0 87h260M0 91h260M0 98h260"></path> <path transform="translate(9,0)" d="M0 84V70q5-6 10 0v14zM5 68v16M0 74h10M0 96v-3h10v3"></path><path transform="translate(30,0)" d="M0 84V70q5-6 10 0v14zM5 68v16M0 74h10M0 96v-3h10v3"></path><path transform="translate(51,0)" d="M0 84V70q5-6 10 0v14zM5 68v16M0 74h10M0 96v-3h10v3"></path><path transform="translate(72,0)" d="M0 84V70q5-6 10 0v14zM5 68v16M0 74h10M0 96v-3h10v3"></path><path transform="translate(93,0)" d="M0 84V70q5-6 10 0v14zM5 68v16M0 74h10M0 96v-3h10v3"></path><path transform="translate(114,0)" d="M0 84V70q5-6 10 0v14zM5 68v16M0 74h10M0 96v-3h10v3"></path><path transform="translate(135,0)" d="M0 84V70q5-6 10 0v14zM5 68v16M0 74h10M0 96v-3h10v3"></path><path transform="translate(156,0)" d="M0 84V70q5-6 10 0v14zM5 68v16M0 74h10M0 96v-3h10v3"></path><path transform="translate(177,0)" d="M0 84V70q5-6 10 0v14zM5 68v16M0 74h10M0 96v-3h10v3"></path><path transform="translate(198,0)" d="M0 84V70q5-6 10 0v14zM5 68v16M0 74h10M0 96v-3h10v3"></path><path transform="translate(219,0)" d="M0 84V70q5-6 10 0v14zM5 68v16M0 74h10M0 96v-3h10v3"></path><path transform="translate(240,0)" d="M0 84V70q5-6 10 0v14zM5 68v16M0 74h10M0 96v-3h10v3"></path> </g> <g id="pillar"> <path d="M0 66h12v3H0zM2 69v3h8v-3M3 72l-1 26h8L9 72M0 98h12v3H0z"></path> </g> </defs> <use href="#wing"></use><use href="#wing" transform="translate(720 0) scale(-1 1)"></use> <path d="M320 40v-7h80v7M323 33q4-23 37-25 33 2 37 25M334 33q4-22 26-25 22 3 26 25M351 33l5-24m13 24-5-24M357 8V4h6v4M360 4V0"></path> <path d="M251 61l109-28 109 28zM272 58l88-21 88 21zM253 61v5h214v-5M252 101h216v4H252zM0 105h720"></path> <use href="#pillar" x="260"></use><use href="#pillar" x="280.9"></use><use href="#pillar" x="301.8"></use><use href="#pillar" x="322.7"></use><use href="#pillar" x="343.6"></use><use href="#pillar" x="364.5"></use><use href="#pillar" x="385.4"></use><use href="#pillar" x="406.29999999999995"></use><use href="#pillar" x="427.2"></use><use href="#pillar" x="448.1"></use> <circle cx="360" cy="49" r="6"></circle> </svg> </div> </div> <main class="frame"> <div class="library"> <div class="library-heading"> <h1 data-zh="全部文章">Library</h1> <label class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-search">  <path d="m21 21-4.34-4.34"></path> <circle cx="11" cy="11" r="8"></circle>  </svg> <input type="search" aria-label="Search articles / 搜索文章" placeholder="Search  /  搜索文章"> </label> </div> <section id="group-0"> <h2 data-zh="机器学习">Machine learning</h2> <a class="row" href="/mk/results/docs/04_Project_Portfolio_CN/" data-text="# 可穿戴传感器与环境信标融合：居家行为分析
+
+## 项目概览
+
+本项目探索如何将腕戴设备记录的运动数据与家庭内蓝牙低功耗（ble）信标的 rssi 信号结合，用于估计使用者所在房间，并进一步描述睡眠、外出、房间转换、楼层活动及两人共处等居家行为。项目面向真实世界数据：不同数据集提供的传感器、元数据和参考标注并不一致，rssi 还会受到人体遮挡、多径传播、信标位置和数据缺失的影响。
+
+我最终设计并实现了一套统一的 python 分析管线，使不同数据条件下的记录能够使用同一套状态定义和审计规则进行处理。其核心原则是：**rssi 提出房间位置，运动与行为情境决定该结果应被保留、稳定、约束，还是保持未解析。**
+
+## 我解决的问题
+
+早期分析主要针对单个数据集分别设计规则。虽然专用方法能够利用特定数据的特点，但难以迁移，也不便于比较。为此，我将多轮探索整合为一套可复用框架：先检查每个数据集具备哪些输入能力，再将所有可用传感器对齐到五分钟时间轴，并始终保留原始推断、修正结果、修正原因和证据来源。
+
+| 管线环节 | 主要处理 | 设计目的 |
+|---|---|---|
+| 数据能力审计 | 检查 rssi、acc、步数、压力、房间映射、第二位参与者和参考标注 | 仅启用有证据支持的分析分支 |
+| 统一时间轴 | 标准化时区并聚合为五分钟窗口 | 对齐不同采样率和传感器格式 |
+| 房间初始估计 | 计算各信标平均 rssi，以最强信号提出原始房间 | 保留透明、可解释的基线 |
+| 运动状态识别 | 优先使用 acc 幅值波动，缺失时使用步数；自动选择聚类数量 | 识别低运动状态，不依赖统一的人工阈值 |
+| 睡眠与占用推断 | 全天识别持续低运动片段，并区分睡眠、可能外出和未知状态 | 避免将行为或缺失直接伪装成房间 |
+| 情境化修正 | 睡眠期间使用房间证据稳定结果；清醒期间按运动程度选择 rssi 时间窗口 | 减少不合理跳变，同时避免过度平滑 |
+| 可选分析 | 压力楼层约束、两人共处、参考标注比较 | 在统一框架下扩展不同数据场景 |
+
+## 关键工程设计
+
+- **显式处理缺失数据：**清醒期间没有 rssi 时不进行插值；只有睡眠片段前后房间证据一致时，才填补短缺口。
+- **允许算法拒绝作答：**运动、睡眠、外出或压力聚类未达到证据条件时，输出保持 `unknown` 或 unresolved，而不是强制分类。
+- **按记录自适应：**不同设备和佩戴方式会产生不同运动尺度，因此使用对数空间聚类为每段记录独立确定低运动边界。
+- **保留推断来源：**最终时间轴将 room、behaviour 和 occupancy 分列保存，并记录每次修正来自睡眠稳定、运动自适应窗口、压力约束或缺口恢复。
+- **配置与算法分离：**数据路径、时区、信标映射和可选功能写入配置文件，公共算法不包含数据集专用路径或隐藏规则。
+
+## 量化结果
+
+统一管线覆盖了全部可解析数据，而不是只选择表现较好的案例。
+
+| 指标 | 结果 |
+|---|---:|
+| 成功处理的数据集合 | 10 |
+| 参与者记录 | 13 |
+| 五分钟窗口 | 25,513 |
+| 对应记录时长 | 约 2,126.1 小时 |
+| 管线运行失败 | 0 |
+| 识别出的主要睡眠片段 | 61 |
+| 可能外出片段 | 158 |
+| 相对原始最强 rssi 被修正的窗口 | 579 |
+| 有双侧证据支持的睡眠缺口恢复 | 57 个窗口（285 分钟） |
+| 房间转换次数 | 3,353 → 2,961（下降 11.7%） |
+| 加权房间覆盖率 | 76.48% → 76.70% |
+
+覆盖率只小幅增加是刻意设计的结果：管线不会通过填补清醒期间的未知位置来制造更完整的数据。房间转换减少也只代表时间稳定性提高，并不能单独证明定位更准确。
+
+在四个带参考标注的数据集中，修正后的结果均提高了端到端一致性；同时，我分别报告覆盖率、条件准确率、平衡准确率和 macro-f1，避免用单一指标掩盖未知窗口或类别不平衡。
+
+| 数据集 | 平衡准确率（原始 → 修正） | 端到端一致性（原始 → 修正） |
+|---|---:|---:|
+| dh paris | 48.4% → 67.0% | 28.1% → 61.9% |
+| dh panoh | 54.6% → 66.0% | 56.3% → 89.6% |
+| dh strad | 49.8% → 69.2% | 57.9% → 82.0% |
+| km mal | 60.2% → 81.2% | 57.1% → 85.8% |
+
+这些结果是与现有参考标注的一致性，而不是绝对的“真实位置准确率”。部分规则也在查看标注结果后得到完善，因此仍需要在独立数据集上冻结规则并进行验证。
+
+## 代表性案例
+
+- **ef-001：**针对睡眠期间不合理的房间频繁切换，统一方法将转换次数从 693 降至 556，同时保留原始信号和每次修正的来源。
+- **ef-002：**在睡眠期间存在 rssi 遮挡时，仅恢复前后房间证据一致的 51 个五分钟缺口；缺乏支持的长缺失段继续保持未知。
+- **newdata80h：**自动压力分组识别出两层环境，但只有通过物理分离度和稳定性检查后，压力信息才可约束 rssi 候选房间。
+- **home_x001：**两位参与者分别完成位置推断后才进行共处分析；由于没有独立位置标签，结论仅作为描述性行为证据。
+
+## 我的贡献
+
+我独立完成了从数据审计、传感器对齐和特征设计，到算法实现、跨数据集运行、结果评估和可视化的完整流程。技术栈以 python 为主，使用 pandas 和 numpy 处理时间序列，使用 scikit-learn 完成 kmeans 聚类及轮廓系数审计，并通过 json 配置、命令行入口、测试和跨数据集汇总提高复现性。
+
+开发过程中我也使用了 ai 辅助工具进行代码草拟、调试和文档整理，但对生成内容进行了路径、字段、原始数据、审计文件和量化结果的逐项核查。科学解释、算法取舍和验证边界由我负责确定。
+
+## 项目价值与反思
+
+这个项目的重点并不是为某一个数据集获得最高分，而是在传感器缺失、标签有限和家庭条件不同的情况下，建立一套可迁移、可审计且知道何时不应作答的方法。与高度定制的算法相比，统一方法可能牺牲部分数据集上的最优表现，但换来了共同的数据结构、明确的失败状态、可追溯的修正过程，以及对睡眠、外出、楼层和共处等 lived experience 信息的一致表达。
+
+下一步工作是冻结当前规则，在未参与开发的新家庭和新参与者数据上进行独立验证，并将房间、占用、睡眠、楼层和共处结果分别与观察、时间戳日记及参与者反馈进行比较。
+"> 可穿戴传感器与环境信标融合：居家行为分析<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a><a class="row" href="/mk/results/docs/CW4/" data-text="# ecg聚类、时序预测与心血管疾病关联分析
+
+> 一个覆盖无监督学习、时间序列与可解释模式挖掘的综合课程项目：对83维ecg特征进行聚类比较，对单导联ecg进行时序建模，并从心血管数据中提取关联规则。
+
+## 项目概览
+
+| 模块 | 数据 | 核心方法 | 主要结果 |
+|---|---|---|---|
+| ecg无监督聚类 | 1,800条、83维、3个平衡类别 | standardscaler、pca、k-means、gmm、层次聚类、匈牙利对齐 | gmm+pca准确率**89.67%** |
+| ecg时间序列 | 3,000个采样点 | adf、季节分解、acf/pacf、ar/ma/arma/arima | ma(2)在候选模型中rss最低 |
+| 心血管关联规则 | 270条记录、15个二值项 | apriori、support、confidence、lift、conviction | 31条疾病存在高确信度规则 |
+
+## 第一部分：ecg无监督聚类
+
+### 数据与评估方法
+
+数据包含1,800条ecg特征记录，三个类别各600条，共83个连续特征且无缺失值。处理步骤为：
+
+1. 对83维特征进行零均值、单位方差标准化；
+2. 在标准化空间拟合pca，选择累计解释方差不低于90%的最少主成分；
+3. 分别在原始83维空间和pca空间训练k-means、gmm和层次聚类；
+4. 聚类完成后，使用匈牙利算法寻找“簇编号—真实类别”的全局最优一对一映射；
+5. 在统一映射下计算accuracy、weighted precision/recall/f1和混淆矩阵。
+
+匈牙利算法只用于事后评价，不参与训练，也不会改变聚类本身。它解决的是无监督簇编号任意的问题，防止直接比较数字标签导致错误评分。
+
+### pca结果
+
+![pca累计解释方差](./assets/cw4_pca_cumulative_variance.png)
+
+20个主成分保留了**90.213%**的方差，相比83维减少约76%的维数。pca后k-means的分配与原空间完全相同，说明其主要聚类结构可以由较低维线性子空间表达。
+
+### 模型对比
+
+![聚类模型对比](./assets/cw4_cross_model_comparison.png)
+
+| 模型 | 特征空间 | accuracy | weighted f1 |
+|---|---|---:|---:|
+| gmm | pca 20维 | **89.67%** | **0.8928** |
+| gmm | 原始83维 | 89.17% | 0.8872 |
+| ward层次聚类 | pca 20维 | 87.72% | 0.8754 |
+| k-means | 原始/pca | 86.44% | 0.8584 |
+| ward层次聚类 | 原始83维 | 77.83% | 0.7619 |
+
+gmm允许每个簇具有完整协方差，能表达比k-means球形簇更灵活的椭球结构；pca后准确率再提高0.5个百分点，可能来自低方差噪声的去除和协方差估计稳定性的改善。类别1仍是主要错误来源，说明该类在当前特征空间与另外两类存在较强形态重叠。
+
+### linkage敏感性
+
+![层次聚类linkage比较](./assets/cw4_linkage_comparison.png)
+
+ward是唯一具有竞争力的层次聚类方法。complete、average和single都将96%以上的样本放入最大簇；single在原空间中更将1,798/1,800条记录合并为一簇，呈现典型的**chaining effect**。这也解释了为什么不能只看weighted precision：当类别坍缩时，该指标可能看似较高，而accuracy、f1、混淆矩阵和簇规模共同揭示了失败。
+
+### 聚类结果的边界
+
+89.67%是对同一批数据完成聚类后，经匈牙利算法对齐得到的外部评价，不是监督分类器在独立测试集上的泛化准确率。更严格的延伸应加入不同随机种子、bootstrap稳定性、轮廓系数，以及患者级留出验证。
+
+## 第二部分：ecg时间序列
+
+### 平稳性判断
+
+原文件首个值0被视为采集伪影并删除。adf检验结果为：
+
+| 变换 | adf statistic | p-value | 5%结论 |
+|---|---:|---:|---|
+| 原始序列 | -11.074 | 4.47×10⁻²⁰ | 拒绝单位根 |
+| 一阶差分 | -14.896 | 1.53×10⁻²⁷ | 拒绝单位根 |
+| 平方根 | -6.808 | 2.16×10⁻⁹ | 拒绝单位根 |
+| 对数 | -5.765 | 5.57×10⁻⁷ | 拒绝单位根 |
+
+原始信号已经通过adf平稳性检验，因此最终保留原始幅值建模。不能仅因为差分后的adf统计量更负，就对已平稳序列继续差分；不必要的差分会放大噪声并降低预测的物理可解释性。
+
+![acf与pacf](./assets/cw4_acf_pacf.png)
+
+acf显示较长的相关结构和重复峰值，pacf的主要直接影响集中于较小滞后。基于这些诊断，比较ar(3)、ma(2)、arma(3,2)和arima(3,1,2)。前1,800点训练，后1,200点作为时间留出集。
+
+### 预测结果
+
+| 模型 | rss | rmse | mae |
+|---|---:|---:|---:|
+| ma(2) | **4,695,514** | **62.55** | **47.35** |
+| 训练均值基线 | 4,701,106 | 62.59 | 47.42 |
+| arma(3,2) | 4,736,041 | 62.82 | 47.56 |
+| ar(3) | 4,820,743 | 63.38 | 47.72 |
+| arima(3,1,2) | 18,865,419 | 125.38 | 122.64 |
+
+![ecg预测对比](./assets/cw4_forecast_comparison.png)
+
+ma(2)是四个指定候选中rss最低的模型，但只比训练均值基线降低约0.12%。从图中可以看到，所有长跨度预测都很快回归至平滑水平，无法重现ecg尖峰的出现时间和幅度。因此准确表述应是“候选模型中误差最低”，而不是“能够准确预测ecg波形”。arima的`d=1`对已经平稳的原始序列引入了不必要的积分项，表现明显最差。
+
+## 第三部分：apriori关联规则
+
+心血管数据包含270条记录，疾病存在比例为44.4%。连续或多类别特征按课程阈值转换为15个布尔项，其中疾病存在和疾病缺失分别独热编码。
+
+筛选流程：
+
+- apriori最小支持度0.25，得到175个频繁项集；
+- 规则最小提升度1.15，得到482条候选规则；
+- 加入确信度`conviction > 1.5`后剩余257条强规则；
+- 严格限定后件为单一`class_present`时，得到**31条疾病存在规则**。
+
+代表性规则如下：
+
+| 前件 → 后件 | support | confidence | lift | conviction |
+|---|---:|---:|---:|---:|
+| 非零主要血管数 &#38; 男性 → 疾病存在 | 0.252 | 0.829 | **1.866** | **3.254** |
+| st压低 &#38; 非正常thal &#38; 较高胸痛类别 → 疾病存在 | 0.267 | 0.809 | 1.820 | 2.908 |
+| 非正常thal &#38; 较高胸痛类别 → 疾病存在 | 0.296 | 0.792 | 1.782 | 2.672 |
+| 最大心率>140 → 疾病缺失 | 0.467 | 0.670 | 1.206 | 1.348 |
+
+第一条规则覆盖25.2%的全部记录；在满足前件的记录中，82.9%为疾病存在，其发生比例是总体疾病基线的1.866倍。第三条去掉st压低后覆盖率上升，但confidence和conviction下降，体现了规则覆盖范围与特异性之间的取舍。
+
+这些规则反映的是共现关系，不是因果关系或临床诊断依据。规则数量还会受到阈值、目标比例、相关特征和最小支持度裁剪的影响，需要外部队列验证。
+
+## 项目价值
+
+该项目的价值不只是运行了多种算法，而是针对每个问题选择了相应的评价纪律：
+
+- 聚类标签无序，因此用匈牙利算法进行全局一对一对齐；
+- 层次聚类不能只报accuracy，还要检查簇规模以发现chaining和cluster collapse；
+- 时间序列不能只看adf或rss，还需要观察预测波形是否保留关键尖峰；
+- 关联规则必须同时解释support、confidence、lift与conviction，并明确“相关不等于因果”。
+
+## 后续改进
+
+- 聚类：加入内部指标、重采样稳定性和患者级独立验证；
+- 时序：尝试滚动一步预测、显式周期/心拍对齐、状态空间或深度序列模型；
+- 关联规则：去除冗余规则、进行多重比较控制，并在外部临床数据上验证。
+"> ECG聚类、时序预测与心血管疾病关联分析<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a><a class="row" href="/mk/results/docs/ECG/" data-text="# 可穿戴设备健康监测中的ecg个体识别
+
+> 使用mit-bih中五位受试者的ecg记录，围绕r峰截取固定长度心拍，并以pytorch 1d-cnn完成已知受试者身份分类。
+
+## 项目结论
+
+| 项目 | 结果 |
+|---|---:|
+| 受试者 | 5人（100、101、103、105、112） |
+| 有效心拍 | 5,000条，每人1,000条 |
+| 单条输入 | 260个采样点，约0.72秒 |
+| 数据划分 | 4,000 / 500 / 500（训练/验证/测试） |
+| 测试交叉熵 | 0.01425 |
+| 测试准确率 | **100.00%（500/500）** |
+| weighted f1 | **1.000** |
+
+简历中“留出测试集准确率99%以上”是对当前结果的保守表述。这里的任务是从五个已知身份中识别心拍来源，并不代表模型可以识别训练时未见过的新受试者。
+
+## 数据与处理流程
+
+代码读取每位受试者的r峰标注文件和mlii导联：
+
+1. 从每位受试者的标注中选取1,000个r峰；
+2. 以r峰为中心向前、向后各截取130点，形成长度260的心拍窗口；
+3. 对每个窗口单独进行min-max归一化，将幅值映射到`[-1, 1]`；
+4. 固定随机种子42打乱5,000条心拍，并按8:1:1划分训练、验证和测试集；
+5. 将数据整理为`[batch, 1, 260]`输入1d-cnn。
+
+逐窗口归一化削弱了绝对幅值差异，使模型更集中地学习qrs波群和整体心拍形态。需要注意，数据划分发生在心拍层面，因此同一受试者的不同心拍会同时出现在训练集和测试集中。
+
+## 模型设计
+
+网络由三组`conv1d + relu + maxpool1d`构成，通道数依次为1→5→10→20；卷积输出展平后经过30和20单元的全连接层，最终输出五个身份类别。
+
+训练配置：
+
+| 配置 | 取值 |
+|---|---:|
+| 损失函数 | cross-entropy |
+| 优化器 | sgd |
+| 学习率 | 0.003 |
+| momentum | 0.7 |
+| batch size | 50 |
+| epochs | 5 |
+| 权重初始化 | kaiming normal |
+
+## 训练结果
+
+![ecg训练损失与准确率](./assets/ecg_training_curves.png)
+
+**图像解读：** 前约100个batch中，损失由约1.6快速下降至0.3以下，batch准确率同步升至接近100%；后续损失继续下降并维持较低水平。训练曲线说明模型能够快速拟合五位受试者的形态差异，但该图仅展示训练batch，不应单独作为泛化能力证据，因此还需查看独立测试划分。
+
+保存的`ecg_recognition.pt`使用相同代码和随机种子重建测试集后，得到以下混淆矩阵：
+
+![ecg测试集混淆矩阵](./assets/ecg_confusion_matrix.png)
+
+五个类别的测试支持度分别为102、105、102、94和97，所有样本均落在对角线上。该结果支持“模型对这五位已知受试者具有很强区分能力”，而不是“能够泛化到任意新受试者”。
+
+## 为什么这个任务可行
+
+ecg包含与个体相关的稳定形态特征，例如qrs宽度、波形相对位置和局部形状。r峰对齐减少了相位差异，逐窗口归一化减少了幅值尺度变化，卷积层则从短局部模式逐步组合出更高层的心拍形态表示。
+
+## 工程实现亮点
+
+- 将rr标注时间映射至采样索引，并处理边界不足260点的异常窗口；
+- 支持cpu/gpu自动切换、固定随机种子和模型参数持久化；
+- 使用模块化的数据加载、训练、验证和测试函数；
+- 用kaiming初始化匹配relu网络，并保存训练曲线与`state_dict`。
+
+## 局限性与下一步
+
+- **心拍级而非受试者级划分：** 相邻心拍可能高度相关，当前测试分数可能高估真实跨时段表现；更严格的实验应按记录时间块或采集session划分。
+- **封闭集身份识别：** 五个身份均在训练阶段出现，无法回答新身份注册或开放集拒识问题。
+- **样本范围较小：** 只有五位受试者，尚不足以证明大规模可穿戴设备部署能力。
+- **缺少鲁棒性实验：** 可进一步加入噪声扰动、跨导联、跨时间段和不同窗口长度的敏感性分析。
+"> 可穿戴设备健康监测中的ECG个体识别<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a><a class="row" href="/mk/results/docs/EMG/" data-text="# 肌电信号处理与手势识别
+
+> 基于36名受试者的八通道表面肌电数据，将连续手势片段切分为固定窗口，并融合haar小波去噪、时域1d-cnn与fft频域分支完成七类手势识别。
+
+## 项目结论
+
+| 项目 | 结果 |
+|---|---:|
+| 数据来源 | emg pattern database，36名受试者 |
+| 传感器 | myo臂环，8通道 |
+| 有效类别 | 7类手势，不包含未标注类别0 |
+| 窗口/步长 | 200 / 100采样点 |
+| 有效窗口 | 13,822 |
+| 严格分组划分 | 11,020 / 1,340 / 1,462，手势段交集为0 |
+| 分组时域cnn | 87.96% accuracy / 0.8764 f1 |
+| 分组小波+时域+fft | **91.66% accuracy / 0.9161 f1** |
+| 原窗口级时域cnn | 92.71% accuracy / 0.9271 f1 |
+| 原窗口级小波+时域+fft | **94.66% accuracy / 0.9466 f1** |
+
+## 数据处理流程
+
+原始数据包含36名受试者的两轮采集，每条记录含时间、八个emg通道和手势标签。当前可复现流程为：
+
+1. 读取72个原始文本文件，删除包含缺失值的记录；
+2. 默认排除标签0的未标注/动作间隔数据；
+3. 按标签连续不变的手势段切分，避免单个窗口跨越手势边界；
+4. 在每个连续片段内部以200点窗口、100点步长生成`[8, 200]`样本；
+5. 为每个“原始文件+连续手势片段”分配唯一group，将整个group放入同一集合，并按类别近似8:1:1划分；
+6. 仅使用训练集计算各通道均值和标准差，再应用到验证集和测试集，避免统计量泄漏。
+
+严格消融使用696/85/91个训练/验证/测试手势段，三组之间交集均为0，从而避免50%重叠窗口跨集合。代码仍保留`--split-mode window`用于复现原窗口级实验。
+
+## 模型设计与训练
+
+1d-cnn直接把八个电极作为输入通道：
+
+- 三层卷积：8→32→64→128，卷积核依次为7、5、3；
+- 每层配合batch normalization和relu，前两层使用最大池化；
+- adaptive average pooling将不同时间位置的信息汇总为128维表示；
+- 全连接层为128→64→7，并使用`dropout(0.2)`；
+- 采用cross-entropy、adam（学习率0.001）和batch size 128；
+- 最多训练50轮，验证损失连续5轮不改善则早停，并恢复验证损失最低的权重。
+
+新增时频模块均可通过命令行开关控制：
+
+- **小波去噪：** 对每个窗口、每个通道执行三级haar离散小波分解，根据最细尺度细节系数的mad估计噪声，采用0.5倍通用软阈值，再等长重构；
+- **fft分支：** 在模型内部计算`log1p(abs(rfft))`并去除dc分量，经32→64通道的频域卷积网络提取表示；
+- **特征融合：** 将128维时域表示与64维频域表示拼接，再输入64单元全连接分类器。
+
+严格分组最佳模型可通过以下命令复现：
+
+```bash
+python src/emg.py --split-mode group --wavelet-denoise --fft-branch \
+  --epochs 40 --early-stopping-patience 5 \
+  --results-dir results/emg/ablation/group_wavelet_fft
+```
+
+## 训练与早停结果
+
+![emg训练曲线](./assets/emg_training_curves.png)
+
+batch级训练损失快速下降，训练准确率逐渐稳定在较高水平；曲线保留了随机mini-batch造成的波动，没有经过平滑处理。
+
+![emg验证集历史](./assets/emg_validation_history.png)
+
+验证损失在第28轮达到最低值0.2133。训练继续到第33轮后触发early stopping，并恢复第28轮模型，而不是选择验证准确率偶然最高的后期epoch。这个策略用独立于测试集的验证损失控制模型选择。
+
+## 时频消融实验
+
+![emg真实窗口的小波与fft表示](./assets/emg_time_frequency_example.png)
+
+上图来自真实腕屈窗口。小波软阈值保留了主要时域形态，fft分支则显式暴露不同频率bin的能量分布。由于本数据的幅值量化明显，原始与去噪曲线高度重合，这与“小波单独增益有限”的实验结果一致。
+
+![emg严格分组消融](./assets/emg_group_ablation_comparison.png)
+
+| 严格手势段分组实验 | accuracy | weighted f1 | 相对时域cnn |
+|---|---:|---:|---:|
+| 时域cnn | 87.96% | 87.64% | — |
+| haar小波 + 时域cnn | 88.17% | 87.86% | +0.21个百分点 |
+| 时域cnn + fft分支 | 91.11% | 91.05% | +3.15个百分点 |
+| haar小波 + 时域cnn + fft | **91.66%** | **91.61%** | **+3.69个百分点** |
+
+结果表明主要提升来自fft分支；小波单独只提高0.21个百分点，在fft基础上再提高0.55个百分点。因而可以说“时频融合改善了分类”，但不应把全部提升归因于小波去噪。
+
+在原窗口级划分下，小波+时域+fft达到**94.66%**，高于原时域cnn的92.71%。两者差距同时说明：时频特征有效，但允许同一手势段的重叠窗口跨集合会产生更乐观的分数。
+
+## 测试结果与错误分析
+
+![严格分组最佳模型混淆矩阵](./assets/emg_group_best_confusion_matrix.png)
+
+严格分组最佳模型在1,462个测试窗口中正确识别1,340个。静息类别243/243全部正确；主要错误仍集中于动作相似类别，例如20个尺偏窗口被识别为腕屈、21个腕伸窗口被识别为桡偏。伸掌测试group较少，因此其估计仍不稳定。
+
+以下是原窗口级时域cnn的结果，用于对应历史92.71%基线：
+
+![emg测试集混淆矩阵](./assets/emg_confusion_matrix.png)
+
+标签与手势对应关系：1静息，2握拳，3腕屈，4腕伸，5桡偏，6尺偏，7伸掌。
+
+| 手势 | support | precision | recall | f1 |
+|---|---:|---:|---:|---:|
+| 静息 | 229 | 99.12% | 98.69% | 98.91% |
+| 握拳 | 222 | 95.48% | 95.05% | 95.26% |
+| 腕屈 | 228 | 87.34% | 90.79% | 89.03% |
+| 腕伸 | 231 | 91.18% | 93.94% | 92.54% |
+| 桡偏 | 230 | 93.30% | 90.87% | 92.07% |
+| 尺偏 | 232 | 90.58% | 87.07% | 88.79% |
+| 伸掌 | 13 | 85.71% | 92.31% | 88.89% |
+
+静息和握拳最容易区分。最大单向混淆是23个尺偏窗口被判断为腕屈，另有16个桡偏窗口被判断为腕伸；这些动作在前臂肌群激活模式上较接近。伸掌仅有13个测试窗口，因为该动作并非所有受试者都执行，因此其指标方差会显著高于其他类别。
+
+## 局限性与下一步
+
+- 当前已按连续手势段分组；下一步应进一步按**受试者或session划分**，检验跨用户、跨次采集泛化；
+- 补充规范实现的knn/svm/随机森林基线，并在相同划分上比较；
+- 若采样率与工频信息明确，再加入带通及50/60 hz陷波消融，并把频率bin转换为可解释的hz频带；
+- 针对伸掌类别进行重采样、类别权重或宏平均指标评估。
+"> 肌电信号处理与手势识别<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a> </section><section id="group-1"> <h2 data-zh="软件工程">Software engineering</h2> <a class="row" href="/mk/study_records/software_engineering/Git/Git/" data-text="# git
+
+[git-cheatsheet](git-cheatsheet.pdf)
+
+## git diagrams
+
+[01_git_init_wrong_place](01.pdf)
+
+[02_git_and_a_bad_commit](02.pdf)
+
+[03_git_local_and_remote](03.pdf)
+
+[04_two_people_and_one_remote](04.pdf)
+
+[05_contribute_via_pull_requests](05.pdf)
+
+## introduction to version control
+
+### what's version control?
+
+version control is a tool for __managing changes__ to a set of files.
+
+there are many different __version control systems__: 
+
+- git 
+- ...
+
+### why use version control?
+
+- better kind of __backup__.
+- review __history__ (&#34;when did i introduce this bug?&#34;).
+- restore older __code versions__.
+- ability to __undo mistakes__.
+- maintain __several versions__ of the code at a time.
+
+## solo git
+
+### the levels of git
+
+let's make ourselves a sequence chart to show the different aspects of git we've seen so far:
+
+![the levels of git](2.png)
+
+## fixing mistakes
+
+### resetting the working area
+
+when `git reset` removes commits, it leaves your working directory unchanged -- so you can keep the work in the bad change if you want. 
+
+![resetting the working area](3.png)
+
+## publishing
+
+### remotes
+
+the first command sets up the server as a new `remote`, called `origin`. 
+
+git, unlike some earlier version control systems is a &#34;distributed&#34; version control system, which means you can work with multiple remote servers. 
+
+usually, commands that work with remotes allow you to specify the remote to use, but assume the `origin` remote if you don't. 
+
+here, `git push` will push your whole history onto the server, and now you'll be able to see it on the internet! refresh your web browser where the instructions were, and you'll see your repository!
+
+![remotes](4.png)
+
+## collaboration
+
+### the levels of git
+
+  | command |   | description                                                                                           |
+  |---------|---|-------------------------------------------------------------------------------------------------------|
+  | push     |   | update a linked remote repository with commits that have been made in a local copy of the repository. |
+  | merge  |   | combine two different histories, potentially resolving conflicting changes.                           |
+  | add   |   | send any new changes to files in the repository to the staging area.                                  |
+  | pull    |   | retrieve commits from a linked remote repository, adding them to a local copy of the repository.      |
+  | commit   |   | record the changes in the staging area to the repository history.                                     |
+
+![the levels of git](5.png)
+
+## fork and pull
+
+### team up!
+
+1. fork repository
+2. clone your forked repo -- **git clone**
+3. create a feature branch -- **git switch -c**
+4. make, commit and push changes to new branch -- **git add &#38; git commit -m &#38; git push**
+5. create pull request
+6. feedback from team leader
+7. fixes by collaborator
+8. leader accepts pull request
+
+## 杂项
+
+### working with generated files: gitignore
+
+we often end up with files that are generated by our program. it is bad practice to keep these in git. 
+
+use `.gitignore` files to tell git not to pay attention to files with certain paths, just keep the sources.
+
+### the gh-pages branch
+
+github creates github pages when you use a special named branch.
+
+this is best used to create documentation for a program you write, but you can use it for anything.
+
+## rebase
+
+**rebase = 重新整理提交历史**
+
+它的作用是：
+> 把当前分支的提交“移动”到另一个分支的最新位置上，使提交历史变成一条直线。
+
+## bisect
+
+in the context of software engineering and version control, **`git bisect`** is a powerful debugging tool that uses a **binary search algorithm** to find the specific commit that introduced a bug or regression.
+
+---
+
+### **the manual workflow**
+
+to use it, you identify a &#34;bad&#34; commit (where the bug exists) and a &#34;good&#34; commit (a point in the past where the code worked correctly). git then starts the search:
+
+1. **start the process:** `git bisect start`
+2. **define the boundaries:**
+* `git bisect bad` (usually the current state)
+* `git bisect good <commit_hash>` (a known working state)
+
+
+3. **the search:** git checks out a commit in the middle of that range.
+4. **test:** you test the code.
+* if it’s broken: `git bisect bad`
+* if it’s working: `git bisect good`
+
+
+5. **repeat:** git narrows the range until it points to the exact &#34;first bad commit.&#34;
+6. **cleanup:** `git bisect reset` to return to your original branch.
+
+---"> Git<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a><a class="row" href="/mk/study_records/software_engineering/Git/GitHub/" data-text="# github
+
+## 1. git vs github
+
+### git
+
+👉 version control system
+
+负责：
+
+* tracking history
+* commits
+* branches
+* merges
+
+本地也能用。
+
+---
+
+### github
+
+👉 online hosting platform for git repositories
+
+负责：
+
+* collaboration
+* pull requests
+* issue tracking
+* code review
+* ci workflows
+
+> git is the version control system itself, whereas github is a cloud platform for hosting and collaborating on git repositories.
+
+---
+
+## 2. github 项目结构
+
+```
+src/
+tests/
+docs/
+.github/
+readme.md
+license
+citation.cff
+.gitignore
+pyproject.toml
+```
+
+---
+
+### src/
+
+源码。
+
+---
+
+### tests/
+
+pytest tests。
+
+---
+
+### docs/
+
+documentation source。
+
+---
+
+### .github/
+
+github workflows/config。
+
+通常：
+
+```
+.github/workflows/
+```
+
+里面是 ci。
+
+---
+
+### citation.cff
+
+> to ensure credit is easily given to the developers, or to provide a doi / objective reference to the software version used in an analysis.
+
+### .gitignore
+
+what is the purpose of the `.gitignore` file?
+
+to prevent unwanted files from being tracked by the repository.
+
+besides auxiliary and artefact python files, and folders containing ide settings, are there any other file types or patterns that you recommend developer add to the `.gitignore` file?
+
+• recommending the project-specific data file types(.mpth and .mfmt) to be ignored (with the possible exception of the
+test data files). since these may bloat the repository with large files / might not be appropriate for sharing if they are research-specific.
+
+• recommending the output directory for the build html documentation to be ignored. since the docs can be regenerated from the sourcefiles anyway.
+
+---
+
+## 3. readme
+
+readme 是：
+
+> newcomer first entry point
+
+---
+
+### readme 应该包含什么
+
+至少：
+
+* project overview
+* installation
+* usage
+* examples
+* dependencies
+* how to run tests
+
+> 为什么 readme 很重要？
+
+* helps onboarding
+* explains project purpose
+* improves usability
+* assists contributors
+
+---
+
+## 4. license
+
+定义：
+
+> legal permissions/restrictions
+
+---
+
+### 为什么重要
+
+没有 license：
+
+默认：
+
+```
+all rights reserved
+```
+
+别人理论上不能合法使用。
+
+> to ensure users know what rights they have to use the software, or to prevent
+
+---
+
+## 5. citation 文件
+
+### 作用
+
+告诉别人：
+
+* 如何引用项目
+* 如何 credit authors
+
+特别：
+
+* research software
+* academic software
+
+---
+
+## 6. fork
+
+### fork 是什么
+
+github 上：
+
+* 复制一个 repo
+* 到你自己的账户
+
+---
+
+### 为什么 external contributors 用 fork
+
+因为：
+
+* maintainers 不会给陌生人 write access
+* protects main repository
+* contributors can work independently
+* changes reviewed via pr
+
+---
+
+### workflow
+
+```
+fork
+↓
+clone fork
+↓
+branch
+↓
+commit
+↓
+push
+↓
+pull request
+```
+
+---
+
+## 7. pull request（pr）
+
+### 本质
+
+> request to merge changes
+
+不是 merge 本身。
+
+---
+
+### pr 的作用
+
+* code review
+* discussion
+* testing
+* quality control
+
+> 为什么 pr review 重要？
+
+标准：
+
+* catches bugs
+* improves code quality
+* ensures consistency
+* knowledge sharing
+
+---
+
+## 8. issues
+
+github issue 用于：
+
+* bug reports
+* feature requests
+* task tracking
+* discussion
+
+---
+
+### 为什么重要
+
+* organization
+* prioritization
+* transparency
+
+---
+
+## 9. continuous integration（ci）
+
+### 本质
+
+自动：
+
+* run tests
+* check formatting
+* build docs
+
+通常：
+
+```
+github actions
+```
+
+• changes to a codebase should be frequent and incremental.
+
+• appropriate builds and tests should be run (normally automatically) before allowing changes to be approved and implemented, to ensure the project is always in a workable state.
+
+---
+
+### 为什么重要
+
+* catches problems early
+* prevents broken code entering main
+* automates quality checks
+
+---
+
+### workflow
+
+```
+pr opened
+↓
+ci runs tests
+↓
+review
+↓
+merge
+```
+
+---
+
+## 10. development lifecycle
+
+### 标准流程
+
+```
+issue
+↓
+branch
+↓
+development
+↓
+testing
+↓
+pull request
+↓
+code review
+↓
+ci checks
+↓
+merge
+```
+
+---
+
+## 11. agile vs waterfall
+
+choosing between agile and waterfall is less about finding the &#34;better&#34; method and more about matching the right tool to the job. it’s the difference between building a bridge (waterfall) and building a startup (agile).
+
+---
+
+### **the waterfall methodology**
+
+waterfall is the traditional, linear approach to project management. it moves in a logical, sequential flow: requirements → design → implementation → verification → maintenance. like a real waterfall, the water only flows one way—you can’t easily jump back up to the &#34;requirements&#34; phase once you’re already testing the product.
+
+* **mindset:** &#34;measure twice, cut once.&#34;
+* **structure:** heavily documented and disciplined.
+* **best for:** projects with a fixed scope, clear requirements, and a hard deadline.
+
+---
+
+### **the agile methodology**
+
+agile is an iterative, incremental approach. instead of one massive &#34;big bang&#34; release at the end, the project is broken into small, consumable chunks called **sprints** (usually 1–4 weeks). after every sprint, you have a working product that you can test and improve.
+
+* **mindset:** &#34;fail fast, learn faster.&#34;
+* **structure:** flexible, collaborative, and highly responsive to change.
+* **best for:** projects where the end goal is a bit fuzzy or where market conditions change rapidly.
+
+---
+
+### **side-by-side comparison**
+
+| feature | waterfall | agile |
+| --- | --- | --- |
+| **project flow** | linear &#38; sequential | iterative &#38; cyclical |
+| **requirements** | defined upfront; hard to change. | evolves throughout the project. |
+| **customer involvement** | high at the start and end. | constant throughout the process. |
+| **delivery** | one single &#34;big bang&#34; release. | frequent, small releases. |
+| **risk** | high (errors found late are costly). | low (errors found and fixed early). |
+
+---
+
+### **which one should you choose?**
+
+#### **choose waterfall if...**
+
+* the project is **simple and predictable**.
+* the requirements are **fixed** and unlikely to change (e.g., a regulatory compliance project).
+* you are working in a highly regulated industry where **extensive documentation** is legally required.
+* the client prefers a hands-off approach until the final reveal.
+
+#### **choose agile if...**
+
+* the project is **complex** or the final product isn't fully defined.
+* you need to get a **minimum viable product (mvp)** to market quickly.
+* you have a dedicated team and a client who wants to be **heavily involved**.
+* the industry is fast-moving (like software or app development).
+
+---
+
+most modern tech companies actually land somewhere in the middle—often called &#34;agile-fall&#34;—where they plan the big picture with a waterfall mindset but execute the daily work using agile sprints.
+
+## 12. explain
+
+### why use branches?
+
+```
+branches isolate development work and protect the stable main branch.
+```
+
+---
+
+### why use pr review?
+
+```
+pr review improves code quality and helps catch bugs before merging.
+```
+
+---
+
+### why use ci?
+
+```
+ci automatically checks code quality and prevents broken changes from entering the main branch.
+```
+
+---
+
+### why use forks?
+
+```
+forks allow external contributors to work safely without direct write access to the main repository.
+```
+
+---"> GitHub<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a><a class="row" href="/mk/study_records/software_engineering/JavaWeb/JavaWeb/" data-text="# javaweb
+## web标准
+- **html**：负责网页的结构（页面元素和内容）--超文本标记语言
+- **css**：负责网页的表现（页面元素的外观、位置等页面样式，如颜色大小等）--层叠样式表
+- **javascript**：负责网页的行为（交互效果）
+## html
+### 图片标签
+* src：指定图像的url（绝对路径、相对路径）
+* width：指定图像的宽度（像素、相对于父元素的百分比）
+* height：图像的高度（像素、相对于父元素的百分比）
+### 路径书写方式
+* 绝对路径  
+    1.绝对磁盘路径  
+    2.绝对网络路径
+* 相对路径
+### css引入方式
+* 行内样式：写在标签的style属性中
+* 内嵌样式：写在style标签中
+* 外联样式：写在一个单独的.css文件中
+* 颜色表示形式：
+1.关键字
+2.rgb表示法
+3.十六进制表示法
+### css选择器：用来选取需要设置样式的元素（标签）
+* 元素选择器
+* id选择器
+* 类选择器
+* 优先级：id>类>元素
+### 视频标签
+* src：规定视频的url
+* controls：显示播放控件
+* width：播放器的宽度
+* height：播放器的高度
+### 音频标签
+* src：规定音频的url
+* controls：显示播放控件
+### div标签
+* 一行只显示一个（独占一行）
+* 宽度默认是父元素的宽度，高度默认由内容撑开
+* 可以设置宽高（width、height）
+### span标签
+* 一行可显示多个
+* 宽度和高度默认由内容撑开
+* 不可以设置宽高（width、height）
+### css盒子模型
+组成：<font color=&#34;red&#34;>内容（content）、内边距（padding）、边框（border）、外边距（margin）</font>
+### 表格标签
+场景：在网页中以表格（行、列）形式整齐展示数据
+### 表单标签
+* 场景：在网页中主要负责数据采集功能
+* 属性：  
+    1.action：规定当提交表单时向何处发送表单数据，url  
+    2.method：规定用于发送表单数据的方式。  
+    `get(在url后拼接表单数 据，url长度有限制）`     
+    `post（在消息体/请求体中传递的，参数大小无限制）`
+## javascript
+### javascript的引入方式
+* 内部脚本：将js代码定义在html页面中
+* 外部脚本：将js代码定义在外部js文件中，然后引入到html页面中
+### 变量
+* js中用<font color=&#34;red&#34;>var</font>关键字来声明变量
+* js是一门弱类型语言，变量<font color=&#34;red&#34;>可以存放不同类型的值</font>
+### array
+js中的数组相当于java中集合，数组的长度是可变的，而js是弱类型，所以可以存储任意的类型的数据。
+### json
+* javascript object notation--js对象标记法
+* json是通过js对象标记法书写的文本
+* 由于其语法简单，层次结构鲜明，先多用于作为<font color=&#34;red&#34;>数据载体</font>，在网络中进行数据传输
+### bom
+* browser object model--浏览器对象模型
+* 组成：    
+1.window：浏览器窗口对象    
+2.navigator：浏览器对象     
+3.screen：屏幕对象      
+4.history：历史记录对象     
+5.location：地址栏对象      
+### dom
+* document object model--文档对象模型
+* 将标记语言的各个组成部分封装为对应的对象：    
+1.document：整个文档对象       
+2.element：元素对象     
+3.attribute：属性对象       
+4.text：文本对象        
+5.comment：注释对象     
+### 事件监听
+js可以在事件被侦测到时<font color=&#34;red&#34;>执行代码</font>
+### 事件绑定
+* 通过html标签中的事件属性进行绑定
+* 通过dom元素属性绑定
+## vue
+* vue是一套<font color=&#34;red&#34;>前端框架</font>，免除原生js的dom操作，简化书写
+* 实现数据的<font color=&#34;red&#34;>双向绑定</font>，将变成的关注点放在数据上"> JavaWeb<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a><a class="row" href="/mk/study_records/software_engineering/MySQL/MySQL/" data-text="# mysql
+##  ddl 
+<font color=&#34;red&#34;>数据定义语言，用来定义数据库对象（数据库，表，字段）</font>
+### 数据库操作
+show databases; 查询所有数据库  
+select database(); 查询当前数据库  
+create databases [if not exists] 数据库名 [default charset 字符集] [collate 排序规则]; 创建  
+drop database [if exists] 数据库名; 删除
+use 数据库名; 使用
+### 表操作
+show tables; 查询当前数据库所有表  
+desc 表名; 查询表结构  
+show create table 表名; 查询指定表的建表语句  
+alter table 表名 add 字段名 类型(长度) [comment 注释] [约束]; 添加字段  
+alter table 表名 modify 字段名 新数据类型(长度); 修改数据类型  
+alter table 表名 change 旧字段名 新字段名 类型(长度) [comment 注释] [约束]; 修改字段名和字段类型  
+alter table 表名 drop 字段名; 删除字段  
+alter table 表名 rename to 新表名; 修改表名  
+drop table [if exits] 表名; 删除表  
+truncate table 表名; 删除指定表，并重新创建该表  
+##  dml 
+<font color=&#34;red&#34;>数据操作语言，用来对数据库表中的数据进行增删改</font>  
+insert into 表名 (字段名1,字段名2,...) values(值1,值2,...); 给指定字段添加数据  
+insert into 表名 values(值1,值2,...); 给全部字段添加数据  
+insert into 表名 (字段名1,字段名2,...) values(值1,值2,...),(值1,值2,...)(值1,值2,...); 批量添加数据  
+insert into 表名 values(值1,值2,...),(值1,值2,...)(值1,值2,...); 批量添加数据  
+update 表名 set 字段名1=值1,字段名2=值2,...[where 条件]; 修改数据  
+delete from 表名 [where 条件]; 删除数据
+##  dql 
+<font color=&#34;red&#34;>数据查询语言，用来查询数据库中表的记录</font>  
+select 字段列表 from 表名 where 条件列表 group by 分组字段列表 having 分组后条件列表 order by 排序字段列表 limit 分页参数
+##  dcl 
+<font color=&#34;red&#34;>数据控制语言，用来创建数据库用户、控制数据库的访问权限</font>
+### 管理用户
+create user '用户名@主机名' identified by '密码'; 创建用户  
+alter user '用户名@主机名' identified with mysql_native_password by '新密码'; 修改用户密码  
+drop user '用户名@主机名'; 删除用户
+### 权限控制
+show grants for '用户名@主机名'; 查询权限   
+grant 权限列表 on 数据库名.表名 to '用户名@主机名'; 授予权限    
+revoke 权限列表 on 数据库名.表名 from '用户名@主机名'; 撤销权限 
+##  函数
+### 字符串函数
+`concat(s1,s2,...sn)` 字符串拼接    
+`lower(str)` 字符串小写     
+`upper(str)` 字符串大写     
+`lpad(str,n,pad)` 左填充    
+`rpad(str,n,pad)`右填充     
+`trim(str)` 去头尾空格  
+`sustring(str,start,len)` 字符串截取    
+### 数值函数
+`ceil(x)` 向上取整  
+`floor(x)` 向下取整     
+`mod(x,y)` 返回x/y的模  
+`rand()` 返回0~1内的随机数  
+`round(x,y)` 求参数x的四舍五入的值，保留y位小数     
+`select lpad(round(rand()*1000000,0),6,0);`  ||  `select substring(rand(),3,6);` 生成六位的随机数  
+### 日期函数
+`curdate()` 返回当前日期    
+`curtime()` 返回当前时间    
+`now()` 返回当前日期和时间  
+`year(date)` 获取指定date的年份     
+`month(date)` 获取指定date的月份    
+`day(date)` 获取指定date的日期  
+`date_add(date,interval expr type)` 返回一个日期或时间值加上一个时间间隔expr的时间值    
+`datediff(date1,date2)` 返回日期差（天数）  
+### 流程函数
+`if(value,t,f)` 如果值为真，返回t，否则返回f    
+`ifnull(value1,value2)` 如果值1不为空，返回值1，否则返回值2     
+`case when [val1] then [res1] ... else [defalut] end` 如果值1为真，返回结果1，否则返回默认值    
+`case [expr] when [val1] then [res1] ...else [defalut] end` 如果expr等于val1，返回结果1，否则返回默认值     
+##  约束
+not null 非空约束   
+unique 唯一约束     
+primary key 主键约束        
+default 默认约束        
+check 检查约束（8.0.16版本）        
+foreign key 外键约束        
+### 外键
+alter table 表名 add constraint 外键名称 foreign key(外键字段名) reference 主表(主表列名); 添加外键     
+alter table 表名 drop foreign key 外键名称; 删除外键
+### 外键行为
+cascade 级联        
+set null 设为空
+##  多表查询
+### 多表关系
+1.一对多：在多的一方设置外键，关联的一方的主键      
+2.多对多：建议中间表，中间表包含两个外键，关联两张表的主键      
+3.一对一：用于表结构拆分，在其中一方设置外键（unique），关联另一方的主键
+## 内连接
+select 字段列表 from 表1,表2 where 条件...; 隐式内连接      
+select 字段列表 from 表1 [inner] join 表2 on 条件...; 显示内连接
+## 外连接
+select 字段列表 from 表1 left [outer] join 表2 on 条件...; 左外连接（查询表1的所有数据 包含 表1和表2交集部分的数据）        
+select 字段列表 from 表1 right [outer] join 表2 on 条件...;  右外连接（查询表2的所有数据 包含 表1和表2交集部分的数据）
+## 自连接
+select 字段列表 form 表1 别名1 join 表1 别名2 on 条件...; 
+## 联合查询
+select 字段列表 from 表1 union [all] select 字段列表 from 表2; (列数和字段类型保持一致，union all将全部数据合并，union会去重)
+## 子查询
+<font color=&#34;red&#34;>标量子查询 列子查询 行子查询 表子查询</font>  
+1.标量子查询：子查询返回的结果是单个值（数字、字符串、日期等）      
+2.列子查询：子查询返回的结果是一列（可以是多行）        
+3.行子查询：子查询返回的结果是一行（可以是多列）        
+4.表子查询：子查询返回的结果是多行多列      
+select * from t1 where column = (select column1 from t2);
+##  事务
+<font color=&#34;red&#34;>是一组操作的集合，它是一个不可分割的工作单位，事务会把所有的操作作为一个整体一起向系统提交或撤销操作请求，即这些操作要么同时成功，要么同时失败</font>
+### 事务操作1
+`select @@autocommit;` 查看事务提交方式     
+`set @@autocommit = 0;` 设置事务提交方式        
+`commit;` 提交事务      
+`rollback;` 回滚事务
+### 事务操作2
+start transaction 或 begin; 开启事务        
+commit; 提交事务        
+rollback; 回滚事务
+### 事务四大特性（acid）
+原子性（atomicity）事务是不可分割的最小操作单元，要么全部成功，要么全部失败     
+一致性（consistency）事务完成时，必须使所有的数据都保持一致状态 
+隔离性（isolation）数据库系统提供的隔离机制，保证事务在不受外部并发操作影响的独立环境下运行     
+持久性（durability）事务一旦提交或回滚，它对数据库中的数据的改变就是永久的
+### 并发事务问题
+* 脏读 一个事务读到另外一个事务还没有提交的的数据
+* 不可重复读 一个事务先后读取同一条记录，但两次读取的数据不同，称之为不可重复读
+* 幻读 一个事务按照条件查询数据时，没有对应的数据行，但是在插入数据时，又发现这行数据已经存在，好像出现了“幻影”
+### 事务隔离级别
+<font color=&#34;red&#34;>事务隔离级别越高，数据越安全，但是性能越低</font>     
+read uncommitted（读未提交）        
+read uncommitted（读已提交）        
+repeatable read（可重复读取）       
+serializable（可串行化）        
+select @@transaction_isolation; 查看事务隔离级别        
+set [session | global] transaction isolation level {read uncommitted | read uncommitted | repeatable read | serializable} 设置事务隔离级别"> MySQL<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a><a class="row" href="/mk/study_records/software_engineering/Python/Python/" data-text="# python
+
+## variables
+
+### variable assignment
+
+python has built-in support for arithmetic expressions and so can be used as a calculator. when we evaluate an expression in python, the result is displayed, but not necessarily stored anywhere.
+
+if we want to access the result in subsequent code, we have to store it. we put it in a box, with a name on the box. this is a _variable_. in python we _assign_ a value to a variable using the _assignment operator_ `=`
+
+as well as numeric [literal values](https://en.wikipedia.org/wiki/literal_(computer_programming)) python also has built in support for representing textual data as sequences of characters, which in computer science terminology are termed [_strings_](https://en.wikipedia.org/wiki/string_(computer_science)). strings in python are indicated by enclosing their contents in either a pair of single quotation marks `'...'` or a pair of double quotation marks `&#34;...&#34;`, for example.
+
+### naming variables
+
+it is good practice to give variables descriptive and meaningful names to help make code self-documenting. as most modern development environments (including jupyter lab!) offer _tab completion_ there is limited disadvantage from a keystroke perspective of using longer  names
+
+### variables and memory
+
+we can now better understand our mental model of variables as labels and boxes: each box is a piece of space (an *address*) in computer memory. each label (_variable_) is a reference to such a place and the data contained in the memory defines an _object_ in python. python objects come in different types - so far we have encountered both numeric (integer) and textual (string) types - more on this later.
+
+when the number of labels on a box (_variables referencing an address_) gets down to zero, then the data in the box cannot be accessed any more. this will trigger python's garbage collector, which will then 'empty' the box (_deallocated the memory at the address_), making it available again to store new data.
+
+lower-level languages such as c and fortran do not have garbage collectors as a standard feature. so a memory address with no references to it and which has not been specifically marked as free remains unavailable for other usage, which can lead to difficult to fix [_memory leak_](https://en.wikipedia.org/wiki/memory_leak) bugs.
+
+when we execute
+
+```
+name = &#34;grace hopper&#34;
+nom = name
+nom = &#34;grace brewster murray hopper&#34;
+name = &#34;admiral hopper&#34;
+```
+
+the following happens
+
+1. a new text (_string_) object `&#34;grace hopper&#34;` is created at a free address in memory and the variable `name` is set to refer to that address
+2. the variable `nom` is set to refer to the object at the address referenced by `name`
+3. a new text (_string_) object `&#34;grace brewster murray hopper&#34;` is created at a free address in memory and the variable `nom` is set to refer to that address
+4. a new text (_string_) object `&#34;admiral hopper&#34;` is created at a free address in memory, the variable `name` is set to refer to that address and the garbage collector deallocates the memory used to hold `&#34;grace hopper&#34;` as this memory is no longer referenced by any variables.
+
+## using functions
+
+### calling functions in python
+
+python provides a range of useful [built-in functions](https://docs.python.org/3/library/functions.html) for performing common tasks. for example the `len` function returns the length of a sequence object (such as a string) passed as input argument. to _call_ a function in python we write the name of the function followed by a pair of parentheses `()`, with any arguments to the function being put inside the parentheses:
+
+### getting help on functions
+
+the built-in `help` function, when passed a function, prints documentation for the function, which typically includes a description of the what arguments can be passed and what the function returns. for example
+
+```
+help(max)
+```
+
+in jupyter notebooks and ipython consoles an alternative way of displaying the documentation for a function is to write the function names followed by a question mark character `?`
+
+```
+max?
+```
+
+### positional and keyword arguments and default values
+
+there are two ways of passing arguments to function in python. in the examples so far the function arguments have only been identified by the position they appear in the argument list of the function. an alternative is to use named or _keyword_ arguments, by prefixing some or all of the arguments with the argument name followed by an equals sign.
+
+### functions are objects
+
+a powerful feature of python (and one that can take a little while to wrap your head around) is that functions are just a particular type of object and so can be for example assigned to variables or passed as arguments to other functions. we have in fact already seen examples of this when using the `help` function, with a function passed as the (only) argument to `help`. we can also assign functions to variables
+
+```
+my_print = print
+my_print(&#34;hello&#34;) --> hello
+```
+
+## types
+
+we have so far encountered several different 'types' of python object: 
+
+- integer numbers, for example `42`, 
+- real numbers, for example `3.14`,
+- strings, for example `&#34;abc&#34;`,
+- functions, for example `print`,
+- the special 'null'-value `none`. 
+
+the built-in function `type` when passed a single argument will return the type of the argument object. for example
+
+### converting between types
+
+the python type names such as `int` (integer numbers) and `str` (strings) can be used like functions to construct _instances_ of the type, typically by passing an object of another type which can be converted to the type being called. for example we can use `int` to convert a string of digits to an integer
+
+### floats and integers
+
+python has two core numeric types, `int` for integers, and `float` for real numbers.
+
+binary arithmetic operators applied to objects of `float` and `int` types will return a `float`
+
+in python there are two division operators `/` and `//` which implement different mathematical operations. the _true division_ (or just _division_) operator `/` implements what we usually think of by division, such that for two `float` values `x` and `y` `z = x / y` is another `float` values such that `y * z` is (to within machine precision) equal to `x`. the _floor division_ operator `//` instead implements the operation of dividing and rounding down to the nearest integer.
+
+### strings
+
+python built-in `string` type, supports many useful operators and methods. as we have seen already the addition operator can be used to concatenate strings
+
+## containers
+
+containers are a data type that _contains_ other objects.
+
+### lists
+
+python's basic **container** type is the `list`
+
+### tuples
+
+a `tuple` is an immutable sequence. it is like a list, except it cannot be changed. it is defined with round brackets.
+
+## dictionaries and sets
+
+### the python dictionary
+
+python supports a container type called a dictionary.
+
+this is also known as an &#34;associative array&#34;, &#34;map&#34; or &#34;hash&#34; in other languages.
+
+#### keys and values
+
+the things we can use to look up with are called **keys**:
+
+the things we can look up are called **values**:
+
+#### immutable keys only
+
+the way in which dictionaries work is one of the coolest things in computer science:
+the &#34;hash table&#34;. this is way beyond the scope of this course, but it has a consequence:
+
+you can only use **immutable** things as keys.
+
+### sets
+
+a set is a `list` which cannot contain the same element twice.
+we make one by calling `set()` on any sequence, e.g. a list or string.
+
+## structures
+
+### nested lists and dictionaries
+
+in research programming, one of our most common tasks is building an appropriate *structure* to model our complicated
+data. later in the course, we'll see how we can define our own types, with their own attributes, properties, and methods. but probably the most common approach is to use nested structures of lists, dictionaries, and sets to model our data.
+
+## 
+
+
+
+"> Python<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a><a class="row" href="/mk/study_records/software_engineering/Refactoring/Refactoring/" data-text="# refactoring
+
+## explain
+
+### what does the term &#34;to refactor&#34; mean in the context of a software project?
+
+• to restructure an existing codebase / source code.
+
+• without changing the behavior of the code itself.
+
+### why is it important to have established existing regression or unit tests, before undertaking any refactoring?
+
+• to ensure that the refactoring changes do not introduce bugs / change important behavior of the code in question.
+
+### discuss the improvements that creating the class would bring to the codebase.
+
+• separates the current mix of functionality in one module into two dedicated submodules, making the codebase more readable / organized(avoids an un-necessary mixing of separate functionality). 封装（encapsulation）
+
+• moves towards an oop approach to handling paths, which provides a standardized interface / api for interacting with paths, that can be assumed across the rest of the codebase. 继承（inheritance）"> Refactoring<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a><a class="row" href="/mk/study_records/software_engineering/Test/Test/" data-text="# testing
+
+## unit tests
+
+> a unit test validates the operation of a small, self-contained piece of code, such as a single
+method or function in python.
+
+## positive *and* negative tests
+
+* **positive tests**: code should give correct answer with various inputs
+
+* **negative tests**: code should crash as expected given invalid inputs, rather than lying
+
+bad input should be expected and should fail early and explicitly.
+
+testing should ensure that explicit failures do indeed happen.
+
+## mock tests
+
+> a test that replaces an external dependency of the object being tested with a simplified / custom implementation or return value of said object.
+
+在测试搜索设备功能时，我会 mock `ping` 的返回结果，而不是去真实 ping 一个设备 ip，这样测试会更快、更稳定，也不会依赖网络环境。
+
+## integration (or system) tests
+
+> an integration test validates how multiple units interact with each other, often
+mimicking a common analysis pipeline or workflow that users of the software might employ."> Testing<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a> </section><section id="group-2"> <h2 data-zh="医疗标准">Medical standards</h2> <a class="row" href="/mk/study_records/medical_standards/GB_9706_1/" data-text="**gb 9706.1-2020是医用电气设备的基本安全和基本性能通用要求标准，自2023年5月1日起实施，对医疗器械注册、备案和检验提出了明确要求。**
+
+# 术语
+
+| 术语 | 英文 |
+|---|---|
+| 调节孔盖 | access cover |
+| 可触及部分 | accessible part |
+| 附件 | accessory |
+| 随附文件 | accompany document |
+| 电气间隙 | air clearance |
+| 器具耦合器 | appliance coupler |
+| 器具插入插座 | appliance inlet |
+| 应用部分 | applied part |
+| 基本绝缘 | basic insulation |
+| 基本安全 | basic safety |
+| ap型 | category ap |
+| apg型 | category apg |
+| ⅰ类 | class ⅰ |
+| ⅱ类 | class ⅱ |
+| 清晰易认 | clearly legible |
+| 冷态 | cold condition |
+| 高完善性元器件 | component with high-integrity characteristic |
+| 连续运行 | continuous operation |
+| 爬电距离 | creepage distance |
+| 防除颤应用部分 | defibrillation-proof applied part |
+| 可拆卸电源软电线 | detachable power supply cord |
+| 直接用于心脏 | direct cardiac application |
+| 双重绝缘 | double insulation |
+| 持续周期 | duty cycle |
+| 对地漏电流 | earth leakage current |
+| 外壳 | enclosure |
+| 基本性能 | essential performance |
+| 预期使用寿命 | expected service life |
+| f型隔离（浮动）部分 | f-type isolated (floating) applied part |
+| 固定的 | fixed |
+| 与空气混合的易燃麻醉气 | flammable anaesthetic mixture with air |
+| 与氧或氧化亚氮混合的易燃麻醉气 | flammable anaesthetic mixture with oxygen or nitrous oxide |
+| 功能连接 | functional connection |
+| 功能接地导线 | functional earth conductor |
+| 功能接地端子 | functional earth terminal |
+| 防护件 | guard |
+| 手持的 | hand-held |
+| 伤害 | harm |
+| 危险（源） | hazard |
+| 危险情况 | hazardous condition |
+| 高电压 | high voltage |
+| 水压试验压力 | hydraulic test pressure |
+| 绝缘配合 | insulation co-ordination |
+| 预期用途 &#38; 预期目的 | intended use &#38; intended purpose |
+| 内部电源 | internal electrical power source |
+| 内部供电 | internally powered |
+| 漏电流 | leakage current |
+| 网电源连接器 | mains connector |
+| 网电源部分 | mains part |
+| 网电源插头 | mains plug |
+| 网电源变压器 | mains supply transformer |
+| 网电源接线端子装置 | mains terminal device |
+| 网电源瞬时电压 | mains transient voltage |
+| 网电源电压 | mains voltage |
+| 制造商 | manufacturer |
+| 最高网电源电压 | maximum mains voltage |
+| 最大容许工作压力 | maximum permissible working pressure |
+| 对操作者的防护措施 | means of operator protection(moop) |
+| 对患者的防护措施 | means of patient protection(mopp) |
+| 防护措施 | means of protection |
+| 机械危险 | mechanical hazard |
+| 机械保护装置 | mechanical protective device |
+| **医用电气设备 &#38; me设备** | **medical electrical equipment &#38; me equipment** |
+| **医用电气系统（me系统）** | **medical electrical system** |
+| 移动的 | mobile |
+| 型号或类型参考号 | model or type reference |
+| 多位插座 | multiple socket-outlet(mso) |
+| 网络/数据耦合 | network/data coupling |
+| 标称（值） | nominal(value) |
+| 正常状态 | normal condition |
+| 正常使用 | normal use |
+| 客观证据 | objective evidence |
+| 操作者 | operator |
+| 过流释放器 | over-current release |
+| 富氧环境 | oxygen rich environment |
+| 患者 | patient |
+| 患者辅助电流 | patient auxiliary current |
+| 患者连接 | patient connection |
+| 患者环境 | patient environment |
+| 患者漏电流 | patient leakage current |
+| 峰值工作电压 | perk working voltage |
+| pems开发生命周期 | pems development life-cycle |
+| pems确认 | pems validation |
+| 永久性安装 | permanently installed |
+| 可携带的 | portable |
+| 电位均衡导线 | potential equalization conductor |
+| 电源软导线 | potential equalization conductor |
+| 程序 | procedure |
+| 过程 | process |
+| **可编程医用电气系统** | programmable electrical medical system(pems) |
+| **可编程电子子系统** | programmable electrical subsystem(pess) |
+| 正确安装 | properly installed |
+| 保护接地导线 | protective earth conductor |
+| 保护接地连接 | protective earth connection |
+| 保护接地端子 | protective earth terminal |
+| 保护接地 | protectively earthed |
+| 额定（值） | rated (value) |
+| 记录 | record |
+| 加强绝缘 | reinforced insulation |
+| 剩余风险 | residual risk |
+| 责任方 | responsible organization |
+| 风险 | risk |
+| 风险分析 | risk analysis |
+| 风险评定 | risk assessment |
+| 风险控制 | risk control |
+| 风险评价 | risk evaluation |
+| 风险管理 | risk management |
+| 风险管理文档 | risk management file |
+| 安全工作载荷 | safe working load |
+| 次级电路 | secondary circuit |
+| 自动复位热断路器 | self-resetting thermal cut-out |
+| 隔离装置 | separation device |
+| 维护人员 | service personnel |
+| 严重度 | severity |
+| 信号输入/输出部分 | signal input/output part(sip/sop) |
+| 单一故障状态 | single fault condition |
+| 单一故障安全 | single fault safe |
+| 非移动的 | stationary |
+| 附加绝缘 | supplementary insulation |
+| 供电网 | supply mains |
+| 拉伸安全系数 | tensile safety factor |
+| 拉伸强度 | tensile strength |
+| 接线端子装置 | terminal device |
+| 热断路器 | thermal cut-out |
+| 热稳态 | thermal stability |
+| 温控器 | thermostat |
+| 工具 | tool |
+| 总载荷 | total load |
+| 接触电流 | touch current |
+| 可转移的 | transportable |
+| 俘获区域 | trapping zone |
+| b型应用部分 | type b applied part |
+| bf型应用部分 | type bf applied part |
+| cf型应用部分 | type cfapplied part |
+| 型式试验 | type test |
+| 可用性 | usability |
+| 可用性工程 | usability engineering |
+| 验证 | verification |
+| 工作电压 | working voltage |
+| 空气比释动能 | air kerma |
+| 报警状态 | alarm condition |
+| 报警信号 | alarm signal |
+| 报警系统 | alarm system |
+| 可穿戴的 | body-worn |
+| it-网络 &#38; 信息技术网络 | it-network &#38; information technology network |
+| 主要操作功能 | primary operating function |
+| 可用性工程文档 | usability engineering file |
+
+# 简称
+
+|缩略语/简称|术语|英文全称|简单解释|
+|-|-|-|-|
+|a.c.|交流|alternating current|交流，指大小和方向随时间周期性变化的电流。|
+|ael|可发射极限|accessible emission limit|可发射极限，指激光产品在规定条件下允许发射的最大辐射量。|
+|amso|辅助网电源插座|auxiliary mains socket-outlet|辅助网电源插座，用于向其他设备供电的附加插座。|
+|ap|麻醉防护|anaesthesia-proof|麻醉防护，指设备适用于存在易燃麻醉混合气体的环境。|
+|apg|麻醉防护类型g（气体）|anaesthesia-proof category g|麻醉防护类型g（气体），适用于与空气混合的易燃麻醉气体的设备类别。|
+|case|计算机辅助软件工程|computer aided software engineering|计算机辅助软件工程，使用软件工具辅助系统开发和维护的方法。|
+|cat|计算机辅助断层扫描|computed axial tomography|计算机辅助断层扫描，利用x射线对物体进行断层成像的技术。|
+|crt|阴极射线管|cathode ray tube|阴极射线管，利用电子束轰击荧光屏成像的显示器件。|
+|cti|相比漏电起痕指数|comparative tracking index|相比漏电起痕指数，衡量绝缘材料耐漏电起痕性能的参数。|
+|d.c.|直流|direct current|直流，方向不随时间变化的电流。|
+|dicom|医学数字成像与通讯|digital imaging and communications in medicine|医学数字成像与通讯，用于医学影像存储、传输与共享的国际标准。|
+|ecg|心电图|electrocardiogram|心电图，记录心脏电活动随时间变化的曲线。|
+|elv|特低电压|extra low voltage|特低电压，电压不超过特定限值的低电压等级。|
+|eut|被测设备|equipment under test|被测设备，正在进行测试或需要接受测试的设备。|
+|fddi|光纤分布式数据接口|fiber distributed data interface|光纤分布式数据接口，基于光纤的高速局域网标准。|
+|fmea|失效模式及影响分析|failure mode and effects analysis|失效模式及影响分析，系统分析潜在失效模式及其影响的可靠性方法。|
+|fv|易燃性分类|flammability value|易燃性分类，对材料燃烧性能进行分级的方法。|
+|hl7|卫生信息交换标准（health level 7）|health level 7|卫生信息交换标准，用于医疗信息系统之间数据交换的标准协议。|
+|iibp|有创血压导管|invasive blood pressure|有创血压导管，通过插入血管内的导管直接测量血压的方式。|
+|icrp|国际放射防护委员会|international commission on radiological protection|国际放射防护委员会，制定辐射防护原则和建议的国际机构。|
+|iev|国际电工词汇|international electrotechnical vocabulary|国际电工词汇，iec发布的电工电子术语标准。|
+|ip|互联网协议|internet protocol|互联网协议，用于在网络中传输数据包的核心协议。|
+|ips|隔离电源|isolated power supply|隔离电源，与供电电源电气隔离的电源系统。|
+|it|信息技术|information technology|信息技术，用于处理、存储和传输信息的计算机与通信技术。|
+|ldap|轻量目录访问协议|lightweight directory access protocol|轻量目录访问协议，用于访问和维护目录服务信息的应用层协议。|
+|led|发光二极管|light emitting diode|发光二极管，通电后发光的半导体器件。|
+|mar|最小角度解析|minimum angle of resolution|最小角度解析，人眼或光学系统能分辨的最小角度。|
+|md|测量装置|measuring device|测量装置，用于测量物理量并给出测量值的装置。|
+|me|医用电气|medical electrical|医用电气，用于诊断、治疗或监护患者且由电源供电的设备。|
+|moop|对操作者的防护措施|means of operator protection|对操作者的防护措施，防止操作者受到电击等伤害的隔离措施。|
+|mop|防护措施|means of protection|防护措施，为降低风险而采取的隔离、接地等措施。|
+|mopp|对患者的防护措施|means of patient protection|对患者的防护措施，防止患者受到电击等伤害的隔离措施。|
+|mpso|可移动式多位插座|multiple portable socket-outlet|可移动式多位插座，可移动且具有多个插孔的插座装置。|
+|mso|多位插座|multiple socket-outlet|多位插座，具有多个插孔的固定插座装置。|
+|**pems**|可编程医用电气系统|programmable electrical medical system|可编程医用电气系统，包含可编程电子子系统的医用电气设备或系统。|
+|pess|可编程电子子系统|programmable electronic subsystem|可编程电子子系统，基于可编程电子器件实现功能的子系统。|
+|ptc|正温度系数装置|positive temperature coefficient|正温度系数装置，电阻随温度升高而增大的保护元件。|
+|ptfe|聚四氟乙烯|polytetrafluoroethylene|聚四氟乙烯，耐高温、耐腐蚀的氟塑料材料。|
+|pvc|聚氯乙烯|polyvinyl chloride|聚氯乙烯，常用的绝缘和护套塑料材料。|
+|rfid|射频识别|radio frequency identification|射频识别，利用无线电波自动识别目标并读取数据的技术。|
+|r.m.s.|均方根|root mean square|均方根，交流信号有效值的计算方法。|
+|sar|特定吸收率|specific absorption rate|特定吸收率，人体组织单位质量吸收的电磁能量速率。|
+|selv|安全特低电压|safety extra low voltage|安全特低电压，在正常和单一故障条件下均不超过限值的低电压。|
+|si|国际单位制|international system of units|国际单位制，国际通用的计量单位体系。|
+|sip/sop|信号输入/输出部分|signal input part / signal output part|信号输入/输出部分，me设备中用于接收或发送信号的部件。|
+|tcp|传输连接协议|transmission control protocol|传输控制协议，面向连接的可靠传输层协议。|
+|tens|经皮电子神经刺激器|transcutaneous electrical nerve stimulator|经皮电子神经刺激器，通过皮肤施加电脉冲缓解疼痛的设备。|
+|tef|四氟乙烯|tetrafluoroethylene|四氟乙烯，用于合成聚四氟乙烯的单体。|
+|ups|不间断电源|uninterruptible power supply|不间断电源，市电中断时继续为负载供电的设备。|
+|vdu|视频显示单元|visual display unit|视频显示单元，用于显示文字和图像的显示器设备。|
+
+# 元器件合格性流程图
+
+```mermaid
+flowchart tb
+    acctitle: 元器件安全要求与试验路径
+    a([&#34;元器件&#34;]) --> b{&#34;是否有相关的元器件<br/>国家标准或行业标准？&#34;}
+    b -->|有| d{&#34;国家标准或行业标准<br/>是否有相关安全要求？&#34;}
+    d -->|有| f{&#34;是否有证据表明元器件<br/>满足相关安全要求？&#34;}
+    f -->|有| h{&#34;iec 60601 系列标准<br/>是否有附加安全要求？&#34;}
+    f -->|无| j[&#34;相关元器件作适当的<br/>附加安全要求试验&#34;]
+    j --> h
+    b -->|无| k[&#34;按 iec 60601 系列标准试验&#34;]
+    d -->|无| k
+    h -->|有| k
+    h -->|无| l([&#34;符合要求&#34;])
+    k --> l
+
+    classdef anchor fill:#514173,stroke:#393051,color:#ffffff,stroke-width:2px
+    class a anchor
+    classdef choice fill:#e6dcf6,stroke:#735496,color:#32223f,stroke-width:1.5px
+    class b,d,f,h choice
+    classdef test fill:#e5f3f1,stroke:#519087,color:#203f3b,stroke-width:1.5px
+    class j,k test
+    classdef result fill:#295e5b,stroke:#234d4a,color:#ffffff,stroke-width:2px
+    class l result
+```
+
+# pems/pess
+
+## 复杂系统示例
+
+```mermaid
+flowchart tb
+    acctitle: pems 中的子系统和组件
+    a([&#34;pems<br/>（系统及设备）&#34;]) --> b[&#34;子系统或组件&#34;]
+    b --> c[&#34;电子的&#34;]
+    b --> d[&#34;电气的&#34;]
+    b --> e[&#34;pess&#34;]
+    e --> f[&#34;机械的＋机械的&#34;]
+    e --> g[&#34;电子的&#34;]
+    e --> h[&#34;软件&#34;]
+
+    classdef anchor fill:#514173,stroke:#393051,color:#ffffff,stroke-width:2px
+    class a anchor
+    classdef choice fill:#e6dcf6,stroke:#735496,color:#32223f,stroke-width:1.5px
+    class b,e choice
+    classdef step fill:#f3effb,stroke:#8e79af,color:#30263e,stroke-width:1.5px
+    class c,d,f,g step
+    classdef test fill:#e5f3f1,stroke:#519087,color:#203f3b,stroke-width:1.5px
+    class h test
+```
+
+## 较为简单系统示例
+
+```mermaid
+flowchart tb
+    acctitle: pems 中的 pess 及其组成
+    a([&#34;pems<br/>（系统或设备）&#34;]) --> b[&#34;电子的&#34;]
+    a --> c[&#34;电气的&#34;]
+    a --> d[&#34;pess&#34;]
+    d --> e[&#34;机械的＋机械的&#34;]
+    d --> f[&#34;电子的&#34;]
+    d --> g[&#34;软件&#34;]
+
+    classdef anchor fill:#514173,stroke:#393051,color:#ffffff,stroke-width:2px
+    class a anchor
+    classdef choice fill:#e6dcf6,stroke:#735496,color:#32223f,stroke-width:1.5px
+    class d choice
+    classdef step fill:#f3effb,stroke:#8e79af,color:#30263e,stroke-width:1.5px
+    class b,c,e,f step
+    classdef test fill:#e5f3f1,stroke:#519087,color:#203f3b,stroke-width:1.5px
+    class g test
+```
+
+## 最简单系统示例
+
+```mermaid
+flowchart tb
+    acctitle: pems 与 pess 为同一系统或设备时的组成
+    a([&#34;pems = pess<br/>（系统或设备）&#34;]) --> b[&#34;机械的＋机械的&#34;]
+    a --> c[&#34;电子的&#34;]
+    a --> d[&#34;软件&#34;]
+
+    classdef anchor fill:#514173,stroke:#393051,color:#ffffff,stroke-width:2px
+    class a anchor
+    classdef step fill:#f3effb,stroke:#8e79af,color:#30263e,stroke-width:1.5px
+    class b,c step
+    classdef test fill:#e5f3f1,stroke:#519087,color:#203f3b,stroke-width:1.5px
+    class d test
+```
+
+## 设计和实现
+
+应用**开发生命周期**模型时，设计和实现可以包含下列选择：
+
+1. 设计环境，例如：
+    - 软件开发方法；
+    - 计算机辅助软件工程（case）工具；
+    - 编程语言；
+    - 硬件和软件开发平台；
+    - 仿真工具；
+    - 设计和编码标准；
+2. 电子元器件；
+3. 硬件冗余；
+4. 人-**pems**接口；
+5. 能量源；
+6. 环境条件；
+7. 第三方软件；
+8. 网络选项。
+
+这些设计环境的要素，既可用通用的方式，也可用它们在设计和实现**过程**中的特殊方式表征。
+
+"> GB 9706.1 · 医用电气设备基本安全与基本性能<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a><a class="row" href="/mk/study_records/medical_standards/YYT_0664/" data-text="# 软件开发过程和活动图示
+```mermaid
+flowchart tb
+    acctitle: 软件开发过程及其与系统活动的关系
+
+    subgraph out[&#34;本标准范围之外的活动&#34;]
+        a[&#34;顾客需求&#34;]
+        c[&#34;顾客需求得到满足&#34;]
+        d[&#34;系统开发活动<br/>（包括风险管理）&#34;]
+
+        a --> d
+        d --> c
+    end
+
+    d <--> rm[&#34;7 软件风险管理&#34;]
+
+    subgraph dev[&#34;5 软件开发过程&#34;]
+        d51[&#34;5.1　软件开发策划&#34;]
+        d52[&#34;5.2　软件需求分析&#34;]
+        d53[&#34;5.3　软件体系结构设计&#34;]
+        d54[&#34;5.4　软件详细设计&#34;]
+        d55[&#34;5.5　软件单元的实现&#34;]
+        d56[&#34;5.6　软件集成和集成测试&#34;]
+        d57[&#34;5.7　软件系统测试&#34;]
+        d58[&#34;5.8　软件发布&#34;]
+
+        d51 --> d52
+        d52 --> d53
+        d53 --> d54
+        d54 --> d55
+        d55 --> d56
+        d56 --> d57
+        d57 --> d58
+    end
+
+    d --> d51
+    d58 --> d
+
+    cm[&#34;8 软件配置管理&#34;]
+    pr[&#34;9 软件问题解决&#34;]
+
+    rm <--> cm
+    cm <--> pr
+
+    classdef choice fill:#e6dcf6,stroke:#735496,color:#32223f,stroke-width:1.5px
+    class d choice
+    classdef step fill:#f3effb,stroke:#8e79af,color:#30263e,stroke-width:1.5px
+    class d51,d52,d53,d54,d55,d56,d57 step
+    classdef anchor fill:#514173,stroke:#393051,color:#ffffff,stroke-width:2px
+    class a anchor
+    classdef result fill:#295e5b,stroke:#234d4a,color:#ffffff,stroke-width:2px
+    class c,d58 result
+    classdef test fill:#e5f3f1,stroke:#519087,color:#203f3b,stroke-width:1.5px
+    class rm,cm,pr test
+    style out fill:#f5f4f7,stroke:#afa6b9,stroke-dasharray:5 3,color:#3d3744
+    style dev fill:#f8f5fd,stroke:#9784b0,color:#403250
+```
+
+# 软件维护过程和活动图示
+
+```mermaid
+flowchart tb
+    acctitle: 软件维护过程与修改的实施
+
+    subgraph out[&#34;本标准范围之外的活动&#34;]
+        a[&#34;维护要求&#34;]
+        b[&#34;请求得到满足&#34;]
+        c[&#34;系统开发活动<br/>（包括软件管理）&#34;]
+
+        a --> c
+        c --> b
+    end
+
+    c <--> rm[&#34;7 软件风险管理&#34;]
+
+    subgraph maint[&#34;6 软件维护过程&#34;]
+        m61[&#34;6.1　制定软件维护计划&#34;]
+        m62[&#34;6.2　问题和修改分析&#34;]
+
+        m61 --> m62
+
+        subgraph dev[&#34;6.3 修改的实施&#34;]
+            d53[&#34;5.3　软件体系结构设计&#34;]
+            d54[&#34;5.4　软件详细设计&#34;]
+            d55[&#34;5.5　软件单元的实现&#34;]
+            d56[&#34;5.6　软件集成和集成测试&#34;]
+            d57[&#34;5.7　软件系统测试&#34;]
+            d58[&#34;5.8　软件发布&#34;]
+
+            d53 --> d54
+            d54 --> d55
+            d55 --> d56
+            d56 --> d57
+            d57 --> d58
+        end
+    end
+
+    m62 --> dev
+    c --> m61
+    d58 --> c
+
+    cm[&#34;8 软件配置管理&#34;]
+    pr[&#34;9 软件问题解决&#34;]
+
+    cm <--> rm
+    pr <--> cm
+
+    classdef anchor fill:#514173,stroke:#393051,color:#ffffff,stroke-width:2px
+    class a anchor
+    classdef choice fill:#e6dcf6,stroke:#735496,color:#32223f,stroke-width:1.5px
+    class c,m61,m62 choice
+    classdef step fill:#f3effb,stroke:#8e79af,color:#30263e,stroke-width:1.5px
+    class d53,d54,d55,d56,d57 step
+    classdef result fill:#295e5b,stroke:#234d4a,color:#ffffff,stroke-width:2px
+    class b,d58 result
+    classdef test fill:#e5f3f1,stroke:#519087,color:#203f3b,stroke-width:1.5px
+    class rm,cm,pr test
+    style out fill:#f5f4f7,stroke:#afa6b9,stroke-dasharray:5 3,color:#3d3744
+    style dev fill:#f8f5fd,stroke:#9784b0,color:#403250
+    style maint fill:#efebf6,stroke:#867399,color:#403250
+```
+
+# 术语
+
+| 术语 | 英文 |
+|---|---|
+| 活动 | activity |
+| 反常 | anomaly |
+| 体系结构 | architecture |
+| 变更请求 | change request |
+| 配置项 | configuration item |
+| 交付物 | deliverable |
+| 评价 | evaluation |
+| 伤害 | harm |
+| 危险（源） | hazard |
+| 制造商 | manufacturer |
+| 医疗器械软件 | medical device software |
+| 问题报告 | problem report |
+| 过程 | process |
+| 回归测试 | regression testing |
+| 风险 | risk |
+| 风险分析 | risk analysis |
+| 风险控制 | risk control |
+| 风险管理 | risk management |
+| 风险管理文档 | risk management file |
+| 安全 | safety |
+| 信息安全 | security |
+| 严重损伤 | serious injury |
+| 软件开发生存周期模型 | software development life cycle model |
+| 软件项 | software item |
+| 软件系统 | software system |
+| 软件单元 | software unit |
+| 未知来源软件 | software of unknown provenance(soup) |
+| 系统 | system |
+| 任务 | task |
+| 可追溯性 | traceability |
+| 验证 | verification |
+| 版本 | version |
+| 危险情况 | hazardous situation |
+| 遗留软件 | legacy software |
+| 发布 | release |
+| 剩余风险 | residual risk |
+| 风险估计 | risk evaluation |
+| 风险评价 | risk evaluation |
+
+# 赋予软件安全级别
+
+```mermaid
+flowchart tb
+    acctitle: 软件安全性分级
+    start([&#34;c级（默认）&#34;]) --> q1{&#34;软件失效能否<br/>引起危险情况？&#34;}
+    q1 -->|否| a([&#34;a级&#34;])
+    q1 -->|是| ext[&#34;评价外部风险控制<br/>措施的有效性&#34;]
+    ext --> q2{&#34;软件失效是否导致<br/>不可接受的风险？&#34;}
+    q2 -->|否| a
+    q2 -->|是| q3{&#34;可能造成何种<br/>严重程度的损伤？&#34;}
+    q3 -->|非严重损伤| b([&#34;b级&#34;])
+    q3 -->|严重损伤/死亡| c([&#34;c级&#34;])
+
+    classdef anchor fill:#514173,stroke:#393051,color:#ffffff,stroke-width:2px
+    class start anchor
+    classdef choice fill:#e6dcf6,stroke:#735496,color:#32223f,stroke-width:1.5px
+    class q1,q2,q3 choice
+    classdef step fill:#f3effb,stroke:#8e79af,color:#30263e,stroke-width:1.5px
+    class ext step
+    classdef test fill:#e5f3f1,stroke:#519087,color:#203f3b,stroke-width:1.5px
+    class a test
+    classdef follow fill:#fff1db,stroke:#b98945,color:#58401c,stroke-width:1.5px
+    class b follow
+    classdef high fill:#f4dfe6,stroke:#aa647e,color:#55263a,stroke-width:1.5px
+    class c high
+```
+"> YY/T 0664 · 医疗器械软件生存周期过程<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a><a class="row" href="/mk/study_records/medical_standards/YYT_1833/" data-text="# 术语
+
+## 1 基础技术术语
+
+| 术语 | 英文 |
+|---|---|
+| 人工智能 | artificial intelligence(ai) |
+| 人工智能医疗器械 | artificial intelligence medical device(aimd) |
+| 医疗器械软件 | medical device software |
+| 模式识别 | pattern recognition |
+| 人工神经网络 | artificial neural network(ann) |
+| 推理 | inference |
+| 特征 | feature |
+| 机器学习 | machine learning |
+| 深度学习 | deep learning |
+| 监督学习 | supervised learning |
+| 无监督学习 | unsupervised learning |
+| 强化学习 | reinforcement learning |
+| 半监督学习 | semi-supervised learning |
+| 自监督学习 | self-supervised learning |
+| 弱监督学习 | weakly supervised learning |
+| 集成学习 | ensemble learning |
+| 主动学习 | active learning |
+| 迁移学习 | transfer learning |
+| 联邦学习 | federated learning |
+| 训练 | training |
+| 交叉验证 | cross validation |
+| 过拟合 | overfitting |
+| 欠拟合 | underfitting |
+| 前馈网络 | feedforward network |
+| 反向传播网络 | back-propagation network |
+| 前馈传播 | feedforward propagation |
+| 反馈传播 | feedback propagation |
+| 医学知识库 | medical knowledgebase |
+| 算法服务 | algorithm service |
+| 云服务 | cloud service |
+| 边缘云服务 | edge cloud service |
+| 本地服务 | local service |
+| 人工智能医疗器械生存周期模型 | aimd lifecycle model |
+
+## 2 数据集术语
+
+### 2.1 第一部分
+
+| 术语 | 英文 |
+|---|---|
+| 数据 | data |
+| 个人敏感数据 | personal sensitive data |
+| 健康数据 | health data |
+| 缺失数据 | missing data |
+| 数据元 | data element |
+| 元数据 | metadata |
+| 数据质量 | data quality |
+| 数据集 | data set |
+| 训练集 | training set |
+| 调优集 | tuning set |
+| 测试集 | testing set |
+| 数据生存周期 | data life cycle |
+| 数据集偏倚 | dataset bias |
+| 数据质量特性 | data quality characteristic |
+| 数据层次 | data stratification |
+| 参考标准 | reference standard |
+| 金标准 | gold standard |
+| gt 值 | ground truth(gt) |
+| 数据清洗 | data cleaning |
+| 数据治理 | data governance |
+| 数据挖掘 | data mining |
+| 数据标签 | data label |
+| 数据采集 | data acquisition |
+| 数据脱敏 | data masking |
+| 匿名化 | anonymization |
+| 去标识化 | de-identification |
+| 数据标注 | data annotation |
+| 仲裁 | arbitration |
+| 图像 | image |
+| 图形 | graphic |
+| 文本 | text |
+| 数值 | numerical value |
+| 音频 | audio |
+| 视频 | video |
+| 多媒体 | multimedia |
+
+### 2.2 第二部分
+
+| 术语 | 英文 |
+|---|---|
+| 计数检验 | inspection by attributes |
+| 计算质量特性 | variable quality characteristic |
+| 计量抽样实验 | sampling inspection by variable |
+| 批 | lot |
+| 准确度 | accuracy |
+| 精度 | precision |
+| 一致性 | consistency |
+| 可得性 | availability |
+| 信息安全性 | information security |
+| 可移植性 | portability |
+| 数据集制造责任方 | dataset manufacture responsible organization |
+| 离群值 | outlier |
+| 数据集说明 | dataset description |
+
+## 3 质量特性术语
+
+| 术语 | 英文 |
+|---|---|
+| 软件质量 | software quality |
+| 软件质量保证 | software quality assurance |
+| 性能 | performance |
+| 性能评价 | performance evaluation |
+| 可靠性 | reliability |
+| 完整性 | integrity |
+| 一致性 | consistency |
+| 重复性 | repeatability |
+| 再现性 | reproducibility |
+| 可达性 | accessibility |
+| 可得性 | availability |
+| 保密性 | confidentiality |
+| 网络安全 | cybersecurity |
+| 安全性 | safety |
+| 健壮性 | robustness |
+| 泛化能力 | generalizability |
+| 响应时间 | response time |
+| 可追溯性 | traceability |
+| 公平性 | fairness |
+| 可解释性 | explainability |
+
+## 4 质量评价术语
+
+### 4.1 评价方式
+
+| 术语 | 英文 |
+|---|---|
+| 性能测试 | performance testing |
+| 独立性能测试 | standalone performance testing |
+| 判读者性能测试 | reader performance testing |
+| 多判读者多病例研究 | multi-reader multi-case study |
+| 黑盒测试 | black-box testing |
+| 白盒测试 | glass-box testing |
+| 对抗(措施) | countermeasure |
+| 对抗样本 | adversarial sample |
+| 对抗测试 | adversarial test |
+
+### 4.2 评价指标
+
+| 术语 | 英文 |
+|---|---|
+| 阳性样本 | positive sample |
+| 阴性样本 | negative sample |
+| 真阳性 | true positive(tp) |
+| 假阳性 | false positive(fp) |
+| 真阴性 | true negative(tn) |
+| 假阴性 | false negative(fn) |
+| 目标区域 | target region |
+| 分割区域 | segmentation region |
+| 病变定位 | lesion localization |
+| 非病变定位 | non-lesion localization |
+| 病变定位率 | lesion localization rate |
+| 非病变定位率 | non-lesion localization rate |
+| 假阳性率 | false positive rate |
+| 灵敏度 &#38; 召回率 | sensitivity &#38; recall |
+| 特异度 | specificity |
+| 漏检率 | miss rate |
+| 精确度(查准率) &#38; 阳性预测值 | precision &#38; positive prediction value |
+| 阴性预测值 | negative prediction value |
+| 准确率 | accuracy |
+| f1度量 | f1-measure |
+| 约登指数 | youden index |
+| 受试者操作特征曲线 | receiver operating characteristic curve(roc curve) |
+| 自由响应受试者操作特征曲线 | free-response receiver operating characteristic curve(froc curve) |
+| 候选自由受试者操作特征曲线 | alternative free receiver operating characteristic curve(afroc curve) |
+| 精确度-召回率曲线 | precision-recall curve(p-r curve) |
+| 曲线下面积 | area under curve(auc) |
+| 平均精确度 | average precision(ap) |
+| 平均精确度均值 | maen average precision(map) |
+| 交并比 | intersection over union(iou) |
+| dice系数 | dice difference |
+| 中心点距离 | central distance |
+| 混淆矩阵 | confusion matrix |
+| kappa系数 | kappa coefficient |
+| 信噪比 | signal-to-noise ratio(snr) |
+| 峰值信噪比 | peak signal-to-noise ratio |
+| 结构相似性 | structural similarity |
+| 余弦相似度 | cosine similarity |
+| 困惑度 | perplexity |
+| 字错率 | word error rate |
+| 交叉熵 | cross-entropy |
+| 互信息 | mutual information |
+| 服务可用性 | service availability |
+
+## 5 应用场景术语
+
+| 术语 | 英文 |
+|---|---|
+| 计算机辅助 | computer-aided |
+| 计算机辅助诊断 | computer-aided diagnosis |
+| 计算机辅助检测 | computer-aided detection |
+| 计算机辅助分诊 | computer-aided triage |
+| 临床决策支持 | clinical decision support |
+| 患者决策辅助 | patient decision assistant |
+| 计算机视觉 &#38; 人工视觉 | computer vision &#38; artificial vision |
+| 语音识别 &#38; 自动语音识别 | speech recognition &#38; automatic speech recognition(asr) |
+| 自然语言处理 | natural language processing |
+| 知识图谱 | knowledge graph |
+| 医学图像处理 | medical image processing |
+
+## 6 数据标注术语
+
+| 术语 | 英文 |
+|---|---|
+| 标注任务 | annotation task |
+| 标注对象 | annotation object |
+| 结构化标注 | structured annotation |
+| 非结构化标注 | non-structured annotation |
+| 半结构化标注 | semi-structured annotation |
+| 手工标注 | manual annotation |
+| 自动标注 | automatic annotation |
+| 半自动标注 | semi-automatic annotation |
+| 语义标注 | semantic annotation |
+| 标注人员 | annotator |
+| 初级标注人员 | initial annotator |
+| 审核人员 | annotation reviewer |
+| 仲裁人员 | arbitrator |
+| 标注人员表现 | annotator performance |
+| 标注责任方 | annotation responsible organization |
+
+# 数据集质量评价流程图
+
+```mermaid
+flowchart tb
+    acctitle: 数据集质量评价流程
+    a([&#34;检查数据集说明&#34;]) --> b[&#34;整理质量特性指标清单&#34;]
+    b --> c[&#34;技术验证&#34;]
+    b --> e[&#34;检查风险分析文档&#34;]
+    c --> d1[&#34;抽样验证&#34;]
+    c --> d2[&#34;操作检查&#34;]
+    c --> d3[&#34;过程验证&#34;]
+    c --> d4[&#34;资料检查&#34;]
+    d1 --> f([&#34;评价报告&#34;])
+    d2 --> f
+    d3 --> f
+    d4 --> f
+    e --> f
+
+    classdef anchor fill:#514173,stroke:#393051,color:#ffffff,stroke-width:2px
+    class a anchor
+    classdef choice fill:#e6dcf6,stroke:#735496,color:#32223f,stroke-width:1.5px
+    class b,c choice
+    classdef step fill:#f3effb,stroke:#8e79af,color:#30263e,stroke-width:1.5px
+    class d1,d2,d3,d4 step
+    classdef test fill:#e5f3f1,stroke:#519087,color:#203f3b,stroke-width:1.5px
+    class e test
+    classdef result fill:#295e5b,stroke:#234d4a,color:#ffffff,stroke-width:2px
+    class f result
+```
+"> YY/T 1833 · 人工智能医疗器械通用要求<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a> </section><section id="group-3"> <h2 data-zh="关于我">About George</h2> <a class="row" href="/about/" data-text="# 个人信息
+姓	名:	陈正罡		
+
+gpa：3.6 / 4.0 ([bachelor](../refer/本科成绩单.pdf)) &#38; 66.1 / 100 ([master](../refer/25062145-2.pdf))
+
+软  著：[一项应用于机器人项目的stm32多功能控制系统](../refer/软著.pdf)	
+
+## 英语水平
+
+**本硕五年全英文授课**
+
+1. 大一 通过 **cet-4 &#38; cet-6**
+2. 大二 [雅思 **7.0**](../refer/雅思7.0.pdf)
+3. 大三 gre **309**
+4. 大四 雅思 **兼职助教**
+5. 硕士 伦敦 **境外留学**
+
+## 实习经历
+
+1. 2022.08.05-2022.08.26 厦门 渊亭信息科技有限公司 java开发工程师
+2. 2024.03.04-2024.06.30 厦门 abb智能科技有限公司 嵌入式软件工程师
+3. 2025.03.20-2025.06.25 福州 新通教育咨询有限公司 雅思助教
+4. 2026.09.21-2026.11.30 杭州 通桥医疗科技有限公司 算法工程师
+
+## 工作经历
+
+1. 2026.12.01-至今       杭州 通桥医疗科技有限公司 算法工程师
+
+## 论文发表经历
+
+1. 2024年厦门大学马来西亚分校寒假高水平国际研修交流项目，产出ei会议论文，独立一作；国际期刊论文，共同一作。
+
+2. 2024年美国大学生数学建模竞赛[h奖](../refer/美赛.pdf)，产出ei会议论文，共同一作。"> 个人信息<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a><a class="row" href="/about/awards/" data-text="# 学生获奖经历
+
+## 学生经历
+1. 2021年9月-2022年6月任福州大学学生社区委员会学业发展部干事
+2. 2021年9月-2022年6月任福州大学梅努斯国际工程学院团委学生会组织部常任志愿者
+3. 2021年9月-2023年6月任福州大学梅努斯国际工程学院21级自动化2班班长
+4. 2021年9月-2022年9月任福州大学梅努斯国际工程学院“头雁行动”新生班长培训班学员
+5. 2021年9月-2022年9月任福州大学梅努斯国际工程学院第一期“青马班”学员
+6. 2022年9月-2023年9月任福州大学梅努斯国际工程学院第二期“青马班”学员
+7. 2022年9月-2023年6月任福州大学学生会青年发展部干事（骨干培训班优秀研习小组）
+8. 2022年9月-2023年6月任福州大学校友联络协会活动部干事
+9. 2023年5月-2024年5月任福州大学百度松果人才培养“菁英班”学员
+10. 2023年9月-2024年6月任福州大学梅努斯国际工程学院23级自动化2班班导
+11. 2023年9月-2025年6月任福州大学梅努斯国际工程学院21级自动化2班团支书
+12. 2026年1月-2026年9月任伦敦大学学院学生会徒步委员会媒体部干事
+## 获奖经历
+1. 2021年12月获福州大学梅努斯国际工程学院2021年团立项风采展班级二等奖
+2. 2021年12月获福州大学学生社区委员会“月度之星”荣誉
+3. 2022年05月获福州大学学生社区委员会“月度之星”荣誉
+4. 2022年05月获福州大学梅努斯国际工程学院“抗疫先进个人”荣誉
+5. 2023年02月获福州大学精神文明建设先进个人（学生）
+6. 2023年04月获福州大学“挑战杯”大学生课外学术科技作品竞赛三等奖
+7. 2023年12月获福州大学“挑战杯”大学生创业计划竞赛铜奖
+8. 2024年03月获福州大学2023-2024学年第一学期三等奖学金
+9. 2024年12月获福州大学精神文明建设先进个人（学生）
+10. 2025年03月获福州大学2024-2025学年第一学期三等奖学金"> 学生获奖经历<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a><a class="row" href="/about/hobbies/hobbies/" data-text="# 爱好
+
+## 徒步
+
+高中开始远足，大四临毕业开始对徒步感兴趣，先后在厦门天竺山和福州棋盘石完成圈越和登顶。
+
+硕士阶段加入了[ucl hiking club](https://linktr.ee/uclhiking)，并在开学初就完成了walk leader测验和选拔，并在完成官方[急救训练](zhenggang.pdf)后，加入社团subcommittee的媒体部门，并独立运营社团[官方小红书账号](https://xhslink.com/m/44hahvydqe5)。
+
+在yorkshire住宿徒步后，作为唯一中国学生受采访刊登在[社团杂志](双页预览长图.png)上。
+
+在2026/08/03-2026/08/06，独自四天完成全世界最著名徒步线路朝圣之路葡萄牙海岸线最后100km（西班牙境内）。从vigo日均25km走到santiago，并获得[朝圣者官方证书](buencamino.jpg)。
+
+## 游泳
+游泳消除了我的烦恼，让身体焕然一新，也让我有勇气去面对各种挑战。我非常享受浸入水中的感觉。我还是[福州大学梅努斯国际工程学院游泳队](5.jpg)的成员，在那里结识了许多真诚的朋友。我在过去五年里，已达到**中国国家三级运动员50米**自由泳标准，并赢得了4项个人奖项，4项团体奖项（**一枚金牌，两枚银牌**）。
+
+## 电影
+
+### 猫鼠游戏 2:14:25
+```
+how did u do it, frank?
+how did u cheat on the bar exam in louisiana?
+i didn't cheat.
+i studied for two weeks and i passed.
+```
+### 绿皮书 1:09:52
+```
+my time and experience without you are meaningless to me.
+falling in love with you was the easiest thing i've ever done.
+```
+### 泰坦尼克号 1:18:40 
+```
+i don’t think so.
+they’ve got you trapped, rose.
+and you’re gonna die if you don’t break free.
+maybe not right away because you’re strong but ...
+sooner or later that fire that i love about you, rose ...
+that fire is gonna burn out.
+```
+### 闻香识女人 2:24:25
+```
+i don’t know if charlie’s silence here today is right or wrong.
+i am not a judge or jury.
+but i can tell you this, he won’t sell anybody out to buy his future!
+and that, my friends, is called integrity.
+```
+### 爱在黎明破晓前 before sunrise 00:06:30
+```
+how about you? where are you going?
+uh, i’m going to vienna.
+vienna? what’s there?
+i have no idea. i’m flying outta(out of) there tomorrow.
+huh,you’re on holiday?
+```
+### 爱在日落黄昏时 before sunset 00:57:00
+```
+i was fine until i read u fk book.
+it stirred shit up.
+it reminded me how genuinely romantic i was,
+how i had so much hope in things,
+now it’s like,
+i don’t believe in anything that relates to love.
+i don’t feel things for people anymore.
+in a way, i put all my romantieism into that one night,
+and i was never able to feel all this again.
+```
+### 爱在午夜降临前 before midnight 01:29:20
+```
+i don’t talk to strangers.
+well, i am not a stranger. we’ve met before..
+uh,
+summer of 94?
+you’re mistaking for someone else.
+no, we even fall in love. -really?
+```
+### 怦然心动 flipped 
+```
+11.45
+i loved to watch my father paint.
+or really, i loved to hear him talk while he painted.
+i learned a lot about my dad that way.
+he told me all sorts of things.
+how he got his first job delivering hay and how he’d wished he’d finished college.
+
+27.50
+hey, juli. right on schedule.
+yeah, well, neither rain nor sleet.
+huh? you know, the mailman thing?
+
+31.20
+juli told me about the eggs.
+you know, bryce, one’s character is set at an early age.
+i’d hate to see u swim out so far u can’t swim back.
+
+48.45
+i was supposed to go to g’s after school, but i couldn’t be around him.
+he’d crossed the line.
+and standing right next to him across that line was my father.
+i didn’t care what they thought.
+i liked juli b. 
+
+55.12
+he’s got a big crush on u.
+what are you talking about?
+bl does not have a cush on me.
+oh, yeah? in science, i caught him staring at u.
+he said it was because there was a bee in u hair.
+is that the lamest cover-up or what?
+maybe there was a bee.
+the only bee u’re attracting is b-r-y-c-e.
+i’m telling u, that boy is lost in love land.
+```
+### 碟中谍7
+```
+07.30-10.00
+good evening, mr. hunt.
+it’s been a long time.
+our lives are the sum of our choices and we cannot escape the past.
+thirty years ago, you were offered the choice.
+join the imf or spend your life in prison.
+because of your unique natural talents, you government forgave you.
+but we will never forget.
+just you will never forget the death that brought you to us all those years ago.
+
+10.10-11.50
+this is to remind you of your oath and allegiance to us.
+the stakes of this mission are higher than ever.
+your habitual rogue behavior will not be tolerated.
+should you choose to accept, it is imperative that you listen.
+your government is searching for a key.
+its purpose, its vital importance to us, is none of your concern.
+your government is searching for a key.
+its purpose, its vital importance to us, is none of your concern.
+what should concern you is the involvement of your friend ilsa f.
+she killed a courier in istanbul.
+and we believe he was carring one half of the key we’re searching for.
+why she has chosen to interfere in this affair is a mystery, as are her whereabouts.
+```"> 爱好<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a><a class="row" href="/about/profile/" data-text="# about me
+
+here is **zhenggang chen** (george).
+
+i am a graduate of the department of medical physics and biomedical engineering (mpbe) at university college london (ucl). ucl ranks 8th globally in the field of medicine and 21st globally in data science and artificial intelligence (according to the 2025 qs world university rankings by subject).
+
+i hold an master of science (msc) degree in medical robotics and artificial intelligence (mrai) with [merit](refer/award.pdf). during this program, i had the privilege of completing my final-year project—focused on machine learning—under the supervision of professor derek hill.
+
+prior to joining ucl, i studied at the fuzhou university-maynooth international engineering college.
+
+i hold a bachelor of science (bsc) degree (first class honours) in robotics and intelligent devices (rids), as well as a bachelor of engineering (beng) degree in automation. in my final year, i completed a final-year project centered on the internet of things (iot) under the supervision of professor lachman tarachand.
+
+looking forward to connecting with you! you can reach me via email at: zhenggang0249@163.com
+
+[github repos](https://github.com/chizhiga). [csdn blogs](https://blog.csdn.net/m0_65890285?spm=1000.2115.3001.5343).
+
+
+"> About Me<svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up-right">  <path d="M7 7h10v10"></path> <path d="M7 17 17 7"></path>  </svg> </a> </section> <p role="status" hidden data-zh="没有找到相关文章">No matching articles</p> </div> </main> <footer class="frame flex justify-between items-center"> <a href="/" class="brand flex items-center gap-2"><img src="/summit.svg" width="32" alt="">George</a> <a href="#top" aria-label="Back to top / 回到顶部"><svg xmlns="http://www.w3.org/2000/svg" stroke-width="2" width="24" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" viewBox="0 0 24 24" class="lucide lucide-arrow-up">  <path d="m5 12 7-7 7 7"></path> <path d="M12 19V5"></path>  </svg></a> </footer> </body></html> <script type="module">const n=document.querySelector("input"),a=document.querySelectorAll(".library section");function r(){const c=n.value.trim().toLowerCase();a.forEach(e=>{const o=e.querySelector("h2"),d=o.textContent+" "+o.dataset.zh;e.querySelectorAll("a").forEach(t=>{t.hidden=![d,t.textContent,t.dataset.text].join(" ").toLowerCase().includes(c)}),e.toggleAttribute("hidden",!e.querySelector("a:not([hidden])"))}),document.querySelector("[role=status]").toggleAttribute("hidden",!!document.querySelector(".library section:not([hidden])"))}n.oninput=r;window.addEventListener("pageshow",r);</script>
