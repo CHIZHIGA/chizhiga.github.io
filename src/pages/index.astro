@@ -1,15 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import Github from 'lucide-astro/Github';
-import Moon from 'lucide-astro/Moon';
-import Sun from 'lucide-astro/Sun';
+import Header from '../Header.astro';
 import ArrowDown from 'lucide-astro/ArrowDown';
 import ArrowUp from 'lucide-astro/ArrowUp';
 import ArrowUpRight from 'lucide-astro/ArrowUpRight';
 import Mail from 'lucide-astro/Mail';
 import MapPin from 'lucide-astro/MapPin';
 import ChevronDown from 'lucide-astro/ChevronDown';
-import Menu from 'lucide-astro/Menu';
 import X from 'lucide-astro/X';
 import Copy from 'lucide-astro/Copy';
 import day from '../assets/day.png';
@@ -17,13 +15,8 @@ import night from '../assets/night.png';
 import '@fontsource-variable/dm-sans';
 import '../styles.css';
 
-const site = 'https://chizhiga.github.io';
 const github = 'https://github.com/CHIZHIGA';
 const email = 'zhenggang0249@163.com';
-const sections = [
-  ['home', 'Home', '首页'], ['projects', 'Projects', '项目'],
-  ['notes', 'Notes', '笔记'], ['about', 'About', '关于我'],
-];
 const projects = [
   {
     slug: '04_Project_Portfolio_CN', title: 'Life at home through sensors', zh: '从传感器数据理解居家生活',
@@ -59,6 +52,7 @@ const notes = [
     <meta name="description" content="Zhenggang Chen, algorithm engineer in Hangzhou. Medical robotics, wearable sensors, machine learning and hiking." />
     <link rel="icon" href="/summit.svg" />
     <title>Zhenggang Chen · George</title>
+    <script is:inline>document.documentElement.classList.toggle('dark', sessionStorage.getItem('theme') === 'dark')</script>
   </head>
   <body>
     <main>
@@ -75,25 +69,7 @@ const notes = [
             <i style={`left:${(i * 47) % 100}%;bottom:${(i * 11) % 31}%;animation-delay:-${i * 0.79}s`} />
           )}
         </div>
-        <header class="frame flex items-center justify-between">
-          <a class="brand flex items-center gap-2" href="#home">
-            <img src="/summit.svg" width="38" height="30" alt="" />George
-          </a>
-          <nav id="navigation" aria-label="Navigation">
-            {sections.map(([id, label, zh]) => <a href={'#'+id} data-zh={zh}>{label}</a>)}
-          </nav>
-          <div class="tools flex items-center">
-            <a href={github} aria-label="GitHub" title="GitHub"><Github size={21}/></a>
-            <span class="divider"></span>
-            <button id="language" aria-label="切换到中文" title="中文">中</button>
-            <button id="theme" aria-label="Night mode / 夜景" aria-pressed="false" title="Day / Night">
-              <Moon size={21}/><Sun size={21}/>
-            </button>
-            <button id="menu" aria-label="Menu / 菜单" aria-controls="navigation" aria-expanded="false">
-              <Menu size={23}/><X size={23}/>
-            </button>
-          </div>
-        </header>
+        <Header />
         <div class="intro frame">
           <p class="hello flex items-center gap-3"><span data-zh="你好，我是">Hi, I'm</span><span class="wave">👋</span></p>
           <h1><span data-zh="陈正罡">Zhenggang Chen</span><span class="period">.</span></h1>
@@ -119,7 +95,7 @@ const notes = [
           <h2 data-zh="精选项目">Selected projects</h2>
           <div class="project-grid grid md:grid-cols-3">
             {projects.map(({slug, title, zh, detail, detailZh, tags}, i) =>
-              <a href={site+'/mk/results/docs/'+slug+'/'} class="project">
+              <a href={'/mk/results/docs/'+slug+'/'} class="project">
                 <div class="diagram" aria-hidden="true">
                   <svg viewBox="0 0 320 158" fill="none" stroke="currentColor" stroke-width="2">
                     {i === 0 ? <>
@@ -141,9 +117,12 @@ const notes = [
           </div>
         </section>
         <section id="notes" class="block-section">
-          <h2 data-zh="学习笔记">Notes</h2>
+          <div class="flex items-baseline justify-between">
+            <h2 data-zh="学习笔记">Notes</h2>
+            <a href="/notes/" class="flex items-center gap-1 font-semibold"><span data-zh="全部文章与搜索">Browse &amp; search</span><ArrowUpRight size={18}/></a>
+          </div>
           {notes.map(([label, zh, topic, topicZh, url]) =>
-            <a href={site+url} class="row"><span data-zh={label}>{label}</span><small data-zh={topicZh}>{topic}</small><ArrowUpRight/></a>
+            <a href={url} class="row"><span data-zh={label}>{label}</span><small data-zh={topicZh}>{topic}</small><ArrowUpRight/></a>
           )}
         </section>
         <section id="about" class="block-section">
@@ -152,7 +131,7 @@ const notes = [
           <p data-zh="工作之余，我喜欢游泳和徒步。2026 年夏天，我独自从维戈走到圣地亚哥，用四天走完了葡萄牙海岸朝圣之路的最后 100 公里。">Outside work, I swim and hike. In the summer of 2026, I walked the last 100 km of the Portuguese Coastal Camino solo, from Vigo to Santiago in four days.</p>
           <div class="flex flex-wrap gap-6">
             {[[ '/about/', 'Experience', '个人经历'], ['/about/awards/', 'Awards', '荣誉'], ['/about/hobbies/hobbies/', 'Off the clock', '兴趣爱好']].map(([path,label,zh]) =>
-              <a class="flex items-center gap-1" href={site+path}><span data-zh={zh}>{label}</span><ArrowUpRight size={17}/></a>
+              <a class="flex items-center gap-1" href={path}><span data-zh={zh}>{label}</span><ArrowUpRight size={17}/></a>
             )}
           </div>
         </section>

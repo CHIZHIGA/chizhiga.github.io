@@ -38,7 +38,7 @@ header { position: relative; z-index: 3; height: clamp(84px, 11svh, 116px); }
 nav { display: flex; position: absolute; left: 50%; transform: translateX(-50%); gap: clamp(30px, 3.8vw, 72px); }
 nav a { font-size: 16px; font-weight: 630; position: relative; }
 nav a::after { content: ''; position: absolute; bottom: -7px; left: 0; right: 0; height: 3px; border-radius: 2px; background: currentColor; transform: scaleX(0); transition: transform .24s; }
-nav :is(a:first-child,a:hover)::after { transform: scaleX(1); }
+nav :is(a[aria-current],a:hover)::after { transform: scaleX(1); }
 .tools { gap: 7px; }
 .tools > :is(a,button) { width: 36px; height: 40px; display: grid; place-items: center; }
 .tools > :is(a,button):hover { transform: translateY(-2px); }

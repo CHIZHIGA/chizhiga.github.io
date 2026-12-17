@@ -1,0 +1,77 @@
+---
+import Github from 'lucide-astro/Github';
+import Moon from 'lucide-astro/Moon';
+import Sun from 'lucide-astro/Sun';
+import Menu from 'lucide-astro/Menu';
+import X from 'lucide-astro/X';
+const github = 'https://github.com/CHIZHIGA';
+const sections = [
+  ['home', 'Home', '首页'], ['projects', 'Projects', '项目'],
+  ['notes', 'Notes', '笔记'], ['about', 'About', '关于我'],
+];
+---
+<header class="frame flex items-center justify-between">
+  <a class="brand flex items-center gap-2" href="/#home">
+    <img src="/summit.svg" width="38" height="30" alt="" />George
+  </a>
+  <nav id="navigation" aria-label="Navigation">
+    {sections.map(([id, label, zh]) => <a href={Astro.url.pathname === '/' ? '#'+id : id === 'notes' ? '/notes/' : '/#'+id} aria-current={Astro.url.pathname === '/' ? (id === 'home' ? 'page' : undefined) : (id === 'notes' ? 'location' : undefined)} data-zh={zh}>{label}</a>)}
+  </nav>
+  <div class="tools flex items-center">
+    <a href={github} aria-label="GitHub" title="GitHub"><Github size={21}/></a>
+    <span class="divider"></span>
+    <button id="language" aria-label="切换到中文" title="中文">中</button>
+    <button id="theme" aria-label="Night mode / 夜景" aria-pressed="false" title="Day / Night">
+      <Moon size={21}/><Sun size={21}/>
+    </button>
+    <button id="menu" aria-label="Menu / 菜单" aria-controls="navigation" aria-expanded="false">
+      <Menu size={23}/><X size={23}/>
+    </button>
+  </div>
+</header>
+<script>
+const root = document.documentElement;
+const theme = document.querySelector<HTMLButtonElement>('#theme')!;
+const language = document.querySelector<HTMLButtonElement>('#language')!;
+theme.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+theme.onclick = () => {
+  const night = root.classList.toggle('dark');
+  theme.setAttribute('aria-pressed', String(night));
+  sessionStorage.setItem('theme', night ? 'dark' : 'light');
+};
+
+const translations = Array.from(document.querySelectorAll<HTMLElement>('[data-zh]'),
+  element => ({ element, en: element.textContent, zh: element.dataset.zh! }));
+language.onclick = () => {
+  const chinese = root.lang === 'en';
+  sessionStorage.setItem('language', chinese ? 'zh' : 'en');
+  root.lang = chinese ? 'zh-CN' : 'en';
+  language.textContent = chinese ? 'EN' : '中';
+  language.title = chinese ? 'English' : '中文';
+  language.setAttribute('aria-label', chinese ? 'Switch to English' : '切换到中文');
+  translations.forEach(({ element, en, zh }) => {
+    element.textContent = chinese ? zh : en;
+  });
+};
+
+if (sessionStorage.getItem('language') === 'zh') language.click();
+
+const menu = document.querySelector<HTMLButtonElement>('#menu')!;
+const nav = document.querySelector('nav')!;
+function showMenu(open: boolean) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+}
+menu.onclick = () => showMenu(!nav.classList.contains('open'));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target as Node)) showMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    showMenu(false);
+    menu.focus();
+  }
+});
+
+
+</script>

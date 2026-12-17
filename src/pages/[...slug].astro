@@ -1,0 +1,53 @@
+---
+import Reading from '../Reading.astro';
+import { articles, groups } from '../library';
+import ChevronRight from 'lucide-astro/ChevronRight';
+import mermaidUrl from 'mermaid/dist/mermaid.min.js?url';
+export function getStaticPaths() {
+  return articles.map(article => ({ params: { slug: article.slug }, props: { article } }));
+}
+const { article } = Astro.props;
+const { group, title, toc, html, href } = article;
+const related = articles.filter(item => item.group === group && item.href !== href);
+---
+<Reading title={title}>
+  <div class="trail flex items-center gap-2">
+    <a href="/notes/" data-zh="全部文章">Library</a><ChevronRight size={15}/>
+    <a href={'/notes/#group-'+group} data-zh={groups[group][1]}>{groups[group][0]}</a>
+  </div>
+  <div class="reader">
+    <article lang={article.slug === 'about/profile' ? 'en' : 'zh-CN'}>
+      <h1>{title}</h1>
+      <div class="prose" set:html={html}/>
+    </article>
+    <aside>
+      {toc.length > 0 && <details open>
+        <summary data-zh="本页目录">On this page</summary>
+        {toc.map(item => <a href={'#'+item.id}>{item.title}</a>)}
+      </details>}
+      <div class="related">
+        <h3 data-zh="同类文章">More in this collection</h3>
+        {related.map(item => <a href={item.href}>{item.title}</a>)}
+      </div>
+    </aside>
+  </div>
+  {html.includes('class="mermaid"') && <>
+    <script is:inline src={mermaidUrl}></script>
+    <script is:inline>
+      mermaid.initialize({ startOnLoad: false, theme: 'neutral', flowchart: { useMaxWidth: false } });
+      mermaid.run();
+    </script>
+  </>}
+</Reading>
+<script>
+  const details = document.querySelector('aside details');
+  if (details && matchMedia('(max-width: 880px)').matches) details.removeAttribute('open');
+  const links = document.querySelectorAll('aside details a');
+  const sections = document.querySelectorAll('.prose h2');
+  function highlight() {
+    const current = Array.from(sections).filter(el => el.getBoundingClientRect().top < 120).length - 1;
+    links.forEach((link,i) => link.classList.toggle('current', i === current));
+  }
+  highlight();
+  addEventListener('scroll', highlight, { passive: true });
+</script>

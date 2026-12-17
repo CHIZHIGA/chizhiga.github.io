@@ -1,0 +1,57 @@
+.reading { background: var(--paper); }
+.reading .frame { max-width: 1160px; }
+.ridge { background: linear-gradient(#8dd6ff 0%, #a2dcfff2 35%, transparent 90%), var(--day) center 55% / cover; height: 192px; }
+.dark .ridge { background: linear-gradient(#03102a 0%, #03102ad9 35%, transparent 90%), var(--night) center 55% / cover; }
+.reading header { height: 85px; }
+.reading h1 { margin: 0 0 .85em; font-size: clamp(30px, 3.4vw, 54px); letter-spacing: -.035em; line-height: 1.28; text-wrap: balance; }
+.reading footer { border-top: 1px solid var(--line); margin-top: 70px; }
+.trail { margin: 40px 0 24px; font-size: 15px; font-weight: 650; }
+.reader { display: grid; grid-template-columns: minmax(0, 1fr) 245px; gap: 8%; }
+.reader aside { position: sticky; top: 32px; align-self: start; max-height: calc(100svh - 64px); overflow-y: auto; padding-left: 23px; border-left: 1px solid var(--line); }
+.reader aside :is(h3,summary) { font-weight: 750; font-size: 16px; margin-bottom: 12px; }
+.reader aside summary { cursor: pointer; }
+.reader aside a { display: block; font-size: 14px; margin: 10px 0; opacity: .74; line-height: 1.6; }
+.reader aside a:is(:hover,.current) { opacity: 1; font-weight: 700; }
+.reader details + .related { margin-top: 32px; }
+.prose { font-size: 17px; line-height: 1.9; overflow-wrap: anywhere; }
+.prose :is(h2,h3,h4,h5,h6) { margin: 1.6em 0 .65em; letter-spacing: -.015em; font-weight: 740; line-height: 1.45; scroll-margin-top: 30px; }
+.prose h2 { font-size: 1.58em; }
+.prose h3 { font-size: 1.23em; }
+.prose :is(p,ul,ol,pre,blockquote,hr,table,img) { margin-block: 1.1em; }
+.prose li :is(p,ul,ol) { margin-block: .3em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose :is(ul,ol) { padding-left: 1.55em; }
+.prose a { color: #006c88; text-decoration: underline; text-underline-offset: 4px; }
+.dark .prose a { color: #86daff; }
+.prose :is(code,pre,th,blockquote), .library label { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.prose blockquote { border-left: 3px solid var(--accent); padding: 1px 20px; }
+.prose code { padding: .15em .3em; font-size: .88em; border-radius: 4px; }
+.prose pre { padding: 18px; border-radius: 10px; overflow-x: auto; line-height: 1.6; }
+.prose pre code { background: none; padding: 0; }
+.prose .mermaid { background: white; color: #132638; }
+.prose table { display: block; overflow-x: auto; font-size: .92em; }
+.prose :is(td,th) { padding: 9px 15px; border: 1px solid var(--line); min-width: 8em; text-align: left; }
+.prose hr { border-color: var(--line); }
+.prose img { margin-inline: auto; border-radius: 10px; }
+.library-heading { display: flex; align-items: center; justify-content: space-between; margin: 54px 0; gap: 22px; }
+.library h1 { margin: 0; }
+.library label { border-radius: 30px; padding: 13px 22px; }
+.library input { width: min(58vw, 290px); }
+.library section { margin: 50px 0; scroll-margin-top: 30px; }
+.library h2 { font-size: 25px; letter-spacing: -.035em; }
+.library .row { font-size: 17px; font-weight: 530; padding: 17px 0; line-height: 1.55; justify-content: space-between; }
+.library .row svg { flex-shrink: 0; }
+.reading [hidden] { display: none; }
+@media (max-width: 880px) {
+  .ridge { height: 155px; }
+  .reader, .reader aside { display: contents; }
+  .reader article { display: block; }
+  .reading main:has(.reader) { display: flex; flex-direction: column; }
+  .trail { order: -2; margin: 26px 0 18px; }
+  .reader details { order: -1; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .reader .related { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .prose { font-size: 16px; }
+  .library-heading { align-items: flex-start; flex-direction: column; margin-block: 36px; }
+  .library .row { display: flex; gap: 16px; }
+}

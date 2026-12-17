@@ -1,0 +1,45 @@
+---
+import Reading from '../Reading.astro';
+import Search from 'lucide-astro/Search';
+import ArrowUpRight from 'lucide-astro/ArrowUpRight';
+import { articles, groups } from '../library';
+---
+<Reading title="Library">
+  <div class="library">
+    <div class="library-heading">
+      <h1 data-zh="全部文章">Library</h1>
+      <label class="flex items-center gap-3"><Search size={20}/>
+        <input type="search" aria-label="Search articles / 搜索文章" placeholder="Search  /  搜索文章"/>
+      </label>
+    </div>
+    {groups.map(([label,zh], i) =>
+      <section id={'group-'+i}>
+        <h2 data-zh={zh}>{label}</h2>
+        {articles.filter(item => item.group === i).map(item =>
+          <a class="row" href={item.href} data-text={item.source.toLowerCase()}>
+            {item.title}<ArrowUpRight size={20}/>
+          </a>
+        )}
+      </section>
+    )}
+    <p role="status" hidden data-zh="没有找到相关文章">No matching articles</p>
+  </div>
+</Reading>
+<script>
+  const search = document.querySelector('input')!;
+  const groups = document.querySelectorAll('.library section');
+  function filter() {
+    const query = search.value.trim().toLowerCase();
+    groups.forEach(group => {
+      const heading = group.querySelector('h2')!;
+      const category = heading.textContent + ' ' + heading.dataset.zh;
+      group.querySelectorAll('a').forEach(link => {
+        link.hidden = ![category, link.textContent, link.dataset.text].join(' ').toLowerCase().includes(query);
+      });
+      group.toggleAttribute('hidden', !group.querySelector('a:not([hidden])'));
+    });
+    document.querySelector('[role=status]')!.toggleAttribute('hidden', !!document.querySelector('.library section:not([hidden])'));
+  }
+  search.oninput = filter;
+  window.addEventListener('pageshow', filter);
+</script>

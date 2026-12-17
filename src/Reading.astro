@@ -1,0 +1,32 @@
+---
+import Header from './Header.astro';
+import ArrowUp from 'lucide-astro/ArrowUp';
+import '@fontsource-variable/dm-sans';
+import './styles.css';
+import './reading.css';
+import day from './assets/day.png';
+import night from './assets/night.png';
+import { getImage } from 'astro:assets';
+const banner = async src => (await getImage({src, width: 1440, format: 'webp'})).src;
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="icon" href="/summit.svg"/>
+    <title>{title} · George</title>
+    <script is:inline>document.documentElement.classList.toggle('dark', sessionStorage.getItem('theme') === 'dark')</script>
+  </head>
+  <body class="reading" id="top">
+    <div class="ridge" style={`--day:url("${await banner(day)}");--night:url("${await banner(night)}")`}>
+      <Header/>
+    </div>
+    <main class="frame"><slot/></main>
+    <footer class="frame flex justify-between items-center">
+      <a href="/" class="brand flex items-center gap-2"><img src="/summit.svg" width="32" alt=""/>George</a>
+      <a href="#top" aria-label="Back to top / 回到顶部"><ArrowUp/></a>
+    </footer>
+  </body>
+</html>
