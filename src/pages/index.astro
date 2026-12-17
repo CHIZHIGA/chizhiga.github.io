@@ -1,0 +1,157 @@
+---
+import { Image } from 'astro:assets';
+import Github from 'lucide-astro/Github';
+import Header from '../Header.astro';
+import Appearance from '../Appearance.astro';
+import ArrowDown from 'lucide-astro/ArrowDown';
+import ArrowUp from 'lucide-astro/ArrowUp';
+import ArrowUpRight from 'lucide-astro/ArrowUpRight';
+import Mail from 'lucide-astro/Mail';
+import MapPin from 'lucide-astro/MapPin';
+import ChevronDown from 'lucide-astro/ChevronDown';
+import X from 'lucide-astro/X';
+import Copy from 'lucide-astro/Copy';
+import day from '../assets/day.png';
+import night from '../assets/night.png';
+import '@fontsource-variable/dm-sans';
+import '../styles.css';
+
+const github = 'https://github.com/CHIZHIGA';
+const email = 'zhenggang0249@163.com';
+const projects = [
+  {
+    slug: '04_Project_Portfolio_CN', title: 'Life at home through sensors', zh: '从传感器数据理解居家生活',
+    detail: 'I paired wrist motion with Bluetooth beacons to trace room changes, sleep and time spent outside.',
+    detailZh: '将腕部运动与蓝牙信标数据结合，分析房间转换、睡眠与外出行为。',
+    tags: 'Python   /   BLE   /   Sensor fusion',
+  },
+  {
+    slug: 'EMG', title: 'Recognising hand gestures', zh: '肌电信号与手势识别',
+    detail: 'I combined time and frequency features from eight channels of muscle activity to distinguish seven gestures.',
+    detailZh: '融合八通道表面肌电信号的时域和频域特征，识别七类手势。',
+    tags: 'PyTorch   /   EMG   /   FFT',
+  },
+  {
+    slug: 'ECG', title: 'Identity in a heartbeat', zh: '用心跳识别身份',
+    detail: 'I trained a one-dimensional CNN on 5,000 heartbeats to tell apart five people in an ECG dataset.',
+    detailZh: '用 5,000 个心拍训练一维卷积神经网络，区分心电数据集中的五位受试者。',
+    tags: 'PyTorch   /   ECG   /   1D-CNN',
+  },
+];
+const notes = [
+  ['Machine learning', '机器学习', 'Clustering & forecasting', '聚类与时间序列预测', '/mk/results/docs/CW4/'],
+  ['Software engineering', '软件工程', 'Git', 'Git', '/mk/study_records/software_engineering/Git/Git/'],
+  ['Medical standards', '医疗标准', 'GB 9706.1', 'GB 9706.1', '/mk/study_records/medical_standards/GB_9706_1/'],
+  ['Vibe coding', 'Vibe Coding', 'A winter letter', '冬日来信', '/refer/冬日来信-加密版.html'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Zhenggang Chen, algorithm engineer in Hangzhou. Medical robotics, wearable sensors, machine learning and hiking." />
+    <link rel="icon" href="/summit.svg" />
+    <title>Zhenggang Chen · George</title>
+    <Appearance/>
+  </head>
+  <body>
+    <main>
+      <section id="home" class="relative isolate overflow-hidden">
+        <div class="scene" aria-hidden="true">
+          <Image src={day} alt="" quality={90} loading="eager" fetchpriority="high" />
+          <Image src={night} alt="" quality={90} loading="eager" fetchpriority="low" class="night" />
+        </div>
+        <div class="flock" aria-hidden="true">
+          {[0,1,2,3,4].map(() => <i />)}
+        </div>
+        <div class="lights" aria-hidden="true">
+          {Array.from({ length: 28 }, (_, i) =>
+            <i style={`left:${(i * 47) % 100}%;bottom:${(i * 11) % 31}%;animation-delay:-${i * 0.79}s`} />
+          )}
+        </div>
+        <Header />
+        <div class="intro frame">
+          <p class="hello flex items-center gap-3"><span data-zh="你好，我是">Hi, I'm</span><span class="wave">👋</span></p>
+          <h1><span data-zh="陈正罡">Zhenggang Chen</span><span class="period">.</span></h1>
+          <p class="role flex items-center">
+            <span data-zh="算法工程师">Algorithm Engineer</span><i></i><span data-zh="医疗机器人与人工智能">Medical Robotics &amp; AI</span>
+          </p>
+          <div class="actions flex items-center gap-4">
+            <a class="primary" href="#projects"><span data-zh="探索项目">Explore projects</span><ArrowDown size={18}/></a>
+            <button class="contact"><Mail size={18}/><span data-zh="联系我">Get in touch</span></button>
+          </div>
+        </div>
+        <div class="base frame flex items-center justify-between">
+          <div class="location flex items-center"><MapPin size={16}/><span data-zh="中国，杭州">Hangzhou, China</span><time></time></div>
+          <a class="scroll" href="#projects" aria-label="Scroll to projects / 往下滚动"><ChevronDown size={27}/></a>
+          <button id="sound" class="flex items-center gap-3" aria-pressed="false">
+            <span aria-hidden="true" class="bars"><i></i><i></i><i></i><i></i><i></i></span>
+            <span data-zh="环境音关">Sound off</span><span data-zh="环境音开">Sound on</span>
+          </button>
+        </div>
+      </section>
+      <div class="content">
+        <section id="projects" class="block-section">
+          <h2 data-zh="精选项目">Selected projects</h2>
+          <div class="project-grid grid md:grid-cols-3">
+            {projects.map(({slug, title, zh, detail, detailZh, tags}, i) =>
+              <a href={'/mk/results/docs/'+slug+'/'} class="project">
+                <div class="diagram" aria-hidden="true">
+                  <svg viewBox="0 0 320 158" fill="none" stroke="currentColor" stroke-width="2">
+                    {i === 0 ? <>
+                      <path d="M96 136V68l64-45 64 45v68H96M86 75l74-52 74 52"/>
+                      {[12,25,38].map(r => <path d={`M${160-r} 92q${r} ${-r} ${r*2} 0`} transform={`translate(0 ${12-r*0.68})`} />)}
+                      <circle cx="160" cy="106" r="5" fill="currentColor"/>
+                    </> : i === 1 ?
+                      Array.from({length: 65}, (_, j) => {
+                        const h = 2 + Math.sin(j * 3.7)**2 * (Math.exp(-((j-20)**2)/72)*38 + Math.exp(-((j-44)**2)/128)*56);
+                        return <path d={`M${32+4*j} ${79-h}v${2*h}`} />;
+                      }) :
+                      <path d="M20 85h36q10-16 20 0h19l7 16 11-68 11 89 9-37h9q15-32 31 0h30l6 14 10-63 10 82 8-33h9q15-30 30 0h24"/>}
+                  </svg>
+                </div>
+                <div class="flex items-start justify-between gap-2"><h3 data-zh={zh}>{title}</h3><ArrowUpRight class="shrink-0"/></div>
+                <p data-zh={detailZh}>{detail}</p><small>{tags}</small>
+              </a>
+            )}
+          </div>
+        </section>
+        <section id="notes" class="block-section">
+          <div class="flex items-baseline justify-between">
+            <h2 data-zh="学习笔记">Notes</h2>
+            <a href="/notes/" class="flex items-center gap-1 font-semibold"><span data-zh="全部文章与搜索">Browse &amp; search</span><ArrowUpRight size={18}/></a>
+          </div>
+          {notes.map(([label, zh, topic, topicZh, url]) =>
+            <a href={url} class="row"><span data-zh={label}>{label}</span><small data-zh={topicZh}>{topic}</small><ArrowUpRight/></a>
+          )}
+        </section>
+        <section id="about" class="block-section">
+          <h2 data-zh="关于我">About me</h2>
+          <p data-zh="我叫陈正罡，也可以叫我 George。我在福州大学学习自动化与机器人，后来去伦敦大学学院攻读医疗机器人与人工智能硕士。现在，我在杭州做医疗器械算法研发。">I’m Zhenggang, also known as George. I studied automation and robotics at Fuzhou University, then earned an MSc in Medical Robotics and AI at UCL. I now develop algorithms for medical devices in Hangzhou.</p>
+          <p data-zh="工作之余，我喜欢游泳和徒步。2026 年夏天，我独自从维戈走到圣地亚哥，用四天走完了葡萄牙海岸朝圣之路的最后 100 公里。">Outside work, I swim and hike. In the summer of 2026, I walked the last 100 km of the Portuguese Coastal Camino solo, from Vigo to Santiago in four days.</p>
+          <div class="flex flex-wrap gap-6">
+            {[[ '/about/', 'Experience', '个人经历'], ['/about/awards/', 'Awards', '荣誉'], ['/about/hobbies/hobbies/', 'Off the clock', '兴趣爱好']].map(([path,label,zh]) =>
+              <a class="flex items-center gap-1" href={path}><span data-zh={zh}>{label}</span><ArrowUpRight size={17}/></a>
+            )}
+          </div>
+        </section>
+        <footer class="flex items-center justify-between">
+          <button class="contact flex items-center gap-2"><Mail size={18}/>{email}</button>
+          <a href="#home" aria-label="Back to top / 回到顶部"><ArrowUp size={22}/></a>
+        </footer>
+      </div>
+    </main>
+    <dialog aria-labelledby="contact-title">
+      <form method="dialog"><button aria-label="Close / 关闭"><X/></button></form>
+      <h2 id="contact-title" data-zh="联系我">Get in touch</h2>
+      <div class="flex items-center justify-between gap-4">
+        <a href={'mailto:'+email}>{email}</a>
+        <button id="copy" aria-label="Copy email / 复制邮箱"><Copy size={18}/></button>
+      </div>
+      <p role="status"></p>
+      <a href={github} class="flex items-center gap-2"><Github size={19}/>GitHub <ArrowUpRight size={17}/></a>
+    </dialog>
+    <script src="../home.ts"></script>
+  </body>
+</html>

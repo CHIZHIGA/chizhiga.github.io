@@ -1,0 +1,85 @@
+---
+import Reading from '../Reading.astro';
+import Wordbook from '../Wordbook.astro';
+import { articles, groups } from '../library';
+import ChevronRight from 'lucide-astro/ChevronRight';
+import mermaidUrl from 'mermaid/dist/mermaid.min.js?url';
+export function getStaticPaths() {
+  return articles.map(article => ({ params: { slug: article.slug }, props: { article } }));
+}
+const { article } = Astro.props;
+const { group, title, toc, blocks, href } = article;
+const related = articles.filter(item => item.group === group && item.href !== href);
+---
+<Reading title={title}>
+  <div class="trail flex items-center gap-2">
+    <a href="/notes/" data-zh="全部文章">Library</a><ChevronRight size={15}/>
+    <a href={'/notes/#group-'+group} data-zh={groups[group][1]}>{groups[group][0]}</a>
+  </div>
+  <div class="reader">
+    <article lang={article.slug === 'about/profile' ? 'en' : 'zh-CN'}>
+      <h1>{title}</h1>
+      {blocks.map(block => block.book
+        ? <Wordbook {...block.book}/>
+        : block.html && <div class="prose" set:html={block.html}/>)}
+    </article>
+    <aside>
+      {toc.length > 0 && <details open>
+        <summary data-zh="本页目录">On this page</summary>
+        {toc.map(item => <a href={'#'+item.id}>{item.title}</a>)}
+      </details>}
+      <div class="related">
+        <h3 data-zh="同类文章">More in this collection</h3>
+        {related.map(item => <a href={item.href}>{item.title}</a>)}
+      </div>
+    </aside>
+  </div>
+  {blocks.some(block => block.html?.includes('class="mermaid"')) && <>
+    <script is:inline src={mermaidUrl}></script>
+    <script is:inline>
+      mermaid.initialize({
+        startOnLoad: false, theme: 'base',
+        themeVariables: { fontFamily: 'system-ui, sans-serif', fontSize: '15px',
+          lineColor: '#796790', edgeLabelBackground: '#f5f0ff', primaryTextColor: '#361a54' },
+        flowchart: { useMaxWidth: false, curve: 'monotoneY', padding: 12, rankSpacing: 36, nodeSpacing: 24 },
+      });
+      mermaid.run().then(() => {
+        document.querySelectorAll('.flow').forEach(figure => {
+          const svg = figure.querySelector('svg');
+          if (!svg) return;
+          const toolbar = document.createElement('div');
+          toolbar.className = 'zoom';
+          const title = document.createElement('span');
+          title.textContent = svg.querySelector('title')?.textContent || '流程图';
+          toolbar.append(title);
+          const canvas = figure.querySelector('.mermaid');
+          const width = svg.viewBox.baseVal.width;
+          const zoom = document.createElement('button');
+          zoom.textContent = '放大查看';
+          zoom.setAttribute('aria-pressed', 'false');
+          zoom.onclick = () => {
+            const expanded = figure.classList.toggle('expanded');
+            zoom.textContent = expanded ? '适应宽度' : '放大查看';
+            zoom.setAttribute('aria-pressed', String(expanded));
+            svg.style.width = expanded ? Math.max(width * 1.25, canvas.clientWidth * 1.2) + 'px' : '';
+            canvas.scrollLeft = (canvas.scrollWidth - canvas.clientWidth) / 2;
+          };
+          toolbar.append(zoom);
+          figure.prepend(toolbar);
+        });
+      });
+    </script>
+  </>}
+</Reading>
+<script>
+  const details = document.querySelector('aside details');
+  if (details && matchMedia('(max-width: 880px)').matches) details.removeAttribute('open');
+  const links = document.querySelectorAll('aside details a');
+  const sections = document.querySelectorAll('article h2');
+  function highlight() {
+    const current = Array.from(sections).filter(el => el.getBoundingClientRect().top < 120).length - 1;
+    links.forEach((link,i) => link.classList.toggle('current', i === current));
+  }
+  highlight();
+  addEventListener('scroll', highlight, { passive: true });
+</script>

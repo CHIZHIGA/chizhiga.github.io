@@ -1,24 +1,40 @@
-name: ci 
+name: Deploy Astro to GitHub Pages
 on:
   push:
-    branches:
-      - main # 根据实际的分支情况设置
+    branches: [main]
+  workflow_dispatch:
+
 permissions:
   contents: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
 jobs:
   deploy:
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-python@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          python-version: 3.x
-      - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV 
-      - uses: actions/cache@v3
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/checkout@v4
         with:
-          key: mkdocs-material-${{ env.cache_id }}
-          path: .cache
-          restore-keys: |
-            mkdocs-material-
-      - run: pip install mkdocs-material 
-      - run: mkdocs gh-deploy --force
+          ref: gh-pages
+          path: published
+      - name: Publish static files
+        run: |
+          touch dist/.nojekyll
+          rsync -a --delete --exclude=.git dist/ published/
+          cd published
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Deploy Astro from $GITHUB_SHA"
+            git push origin HEAD:gh-pages
+          fi

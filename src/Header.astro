@@ -1,0 +1,61 @@
+---
+import Github from 'lucide-astro/Github';
+import Palette from 'lucide-astro/Palette';
+import Check from 'lucide-astro/Check';
+import Moon from 'lucide-astro/Moon';
+import Sun from 'lucide-astro/Sun';
+import Menu from 'lucide-astro/Menu';
+import X from 'lucide-astro/X';
+const github = 'https://github.com/CHIZHIGA';
+const sections = [
+  ['home', 'Home', '首页'], ['projects', 'Projects', '项目'],
+  ['notes', 'Notes', '笔记'], ['about', 'About', '关于我'],
+];
+---
+<header class="frame flex items-center justify-between">
+  <a class="brand flex items-center gap-2" href="/#home">
+    <img src="/summit.svg" width="38" height="30" alt="" />George
+  </a>
+  <nav id="navigation" aria-label="Navigation">
+    {sections.map(([id, label, zh]) => <a href={Astro.url.pathname === '/' ? '#'+id : id === 'notes' ? '/notes/' : '/#'+id} aria-current={Astro.url.pathname === '/' ? (id === 'home' ? 'page' : undefined) : (id === 'notes' ? 'location' : undefined)} data-zh={zh}>{label}</a>)}
+  </nav>
+  <div class="tools flex items-center">
+    <a href={github} aria-label="GitHub" title="GitHub"><Github size={21}/></a>
+    <span class="divider"></span>
+    <button id="language" aria-label="切换到中文" title="中文">中</button>
+    <button id="palette" aria-label="Theme colour / 主题色" aria-expanded="false" aria-controls="colours" title="Theme colour / 主题色">
+      <Palette size={20}/>
+    </button>
+    <div id="colours" hidden>
+      <button data-colour="purple"><i></i><span data-zh="UCL 淡紫">UCL lilac</span><Check size={16}/></button>
+      <button data-colour="blue"><i></i><span data-zh="山谷蓝">Alpine blue</span><Check size={16}/></button>
+    </div>
+    <button id="theme" aria-label="Night mode / 夜景" aria-pressed="false" title="Day / Night">
+      <Moon size={21}/><Sun size={21}/>
+    </button>
+    <button id="menu" aria-label="Menu / 菜单" aria-controls="navigation" aria-expanded="false">
+      <Menu size={23}/><X size={23}/>
+    </button>
+  </div>
+</header>
+<script src="./navigation.ts"></script>
+<style>
+  #colours {
+    position: absolute; right: 0; top: calc(50% + 27px);
+    padding: 6px; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--leaf); box-shadow: 0 10px 28px #160c3221;
+  }
+  #colours button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; border-radius: 9px; font-size: 15px; font-weight: 600; }
+  #colours button:hover, #colours button[aria-pressed=true] { background: var(--wash); }
+  #colours button[aria-pressed=false] :global(svg) { visibility: hidden; }
+  #colours span { margin-right: auto; }
+  #colours i { width: 15px; height: 15px; border-radius: 50%; background: #ba82ff; }
+  #colours [data-colour=blue] i { background: #4fb8ec; }
+  @media (max-width: 880px) {
+    .tools { gap: 0; }
+    .divider { display: none; }
+  }
+  @media (max-width: 350px) {
+    .tools > :is(a,button) { width: 32px; }
+  }
+</style>

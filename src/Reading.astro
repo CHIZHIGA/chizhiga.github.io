@@ -1,0 +1,49 @@
+---
+import Header from './Header.astro';
+import Appearance from './Appearance.astro';
+import ArrowUp from 'lucide-astro/ArrowUp';
+import '@fontsource-variable/dm-sans';
+import './styles.css';
+import './reading.css';
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="icon" href="/summit.svg"/>
+    <title>{title} · George</title>
+    <Appearance/>
+  </head>
+  <body class="reading" id="top">
+    <div class="campus">
+      <Header/>
+      <div class="anniversary frame">
+        <span>UCL <b>200</b></span>
+        <span>1826 — 2026</span>
+        <svg viewBox="0 0 720 106" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+          <defs>
+            <g id="wing">
+              <path d="M0 102V55h260v47M0 60h260M0 64h260M0 87h260M0 91h260M0 98h260"/>
+              {Array.from({length:12}, (_,i) => <path transform={`translate(${9+i*21},0)`} d="M0 84V70q5-6 10 0v14zM5 68v16M0 74h10M0 96v-3h10v3"/>)}
+            </g>
+            <g id="pillar">
+              <path d="M0 66h12v3H0zM2 69v3h8v-3M3 72l-1 26h8L9 72M0 98h12v3H0z"/>
+            </g>
+          </defs>
+          <use href="#wing"/><use href="#wing" transform="translate(720 0) scale(-1 1)"/>
+          <path d="M320 40v-7h80v7M323 33q4-23 37-25 33 2 37 25M334 33q4-22 26-25 22 3 26 25M351 33l5-24m13 24-5-24M357 8V4h6v4M360 4V0"/>
+          <path d="M251 61l109-28 109 28zM272 58l88-21 88 21zM253 61v5h214v-5M252 101h216v4H252zM0 105h720"/>
+          {Array.from({length:10}, (_,i) => <use href="#pillar" x={260+i*20.9}/>)}
+          <circle cx="360" cy="49" r="6"/>
+        </svg>
+      </div>
+    </div>
+    <main class="frame"><slot/></main>
+    <footer class="frame flex justify-between items-center">
+      <a href="/" class="brand flex items-center gap-2"><img src="/summit.svg" width="32" alt=""/>George</a>
+      <a href="#top" aria-label="Back to top / 回到顶部"><ArrowUp/></a>
+    </footer>
+  </body>
+</html>

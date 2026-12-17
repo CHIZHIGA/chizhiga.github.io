@@ -1,6 +1,10 @@
 # MkDocs build output
 site/
 
+# Astro homepage
+/.astro/
+/dist/
+
 # Local ML experiment output (published pages live in docs/results/docs/)
 # Local ML experiment outputs
 docs/mk/results/CW4/

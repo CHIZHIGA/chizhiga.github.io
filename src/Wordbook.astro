@@ -1,0 +1,142 @@
+---
+import Search from 'lucide-astro/Search';
+import ChevronLeft from 'lucide-astro/ChevronLeft';
+import ChevronRight from 'lucide-astro/ChevronRight';
+import BookOpen from 'lucide-astro/BookOpen';
+const { entries, title, id } = Astro.props;
+const categories = [...new Set(entries.map(entry => entry.category).filter(Boolean))];
+const size = 10;
+---
+<section class="wordbook" data-size={size} aria-label={title}>
+  <div class="book-title">
+    <h2 id={id}><BookOpen size={23}/>{title}</h2>
+    <span class="total" aria-live="polite">{entries.length} 词</span>
+    <label><Search size={17}/><input type="search" placeholder="查找中英文" aria-label={'搜索'+title}/></label>
+    <button class="quiz" aria-pressed="false">遮住中文</button>
+  </div>
+  {categories.length > 0 && <select class="category" aria-label="术语章节">
+    <option value="">全部章节</option>
+    {categories.map(category => <option>{category}</option>)}
+  </select>}
+  <div class="paper">
+    <div class="entries">
+      {entries.map(({abbr, en, zh, explanation, category},i) =>
+        <div class="word" data-category={category} hidden={i>=size}>
+          <span class="number">{String(i+1).padStart(2,'0')}</span>
+          <div>
+            <div class="term" lang="en">{abbr && <b>{abbr}</b>}{en}</div>
+            <button class="reveal" hidden>查看中文</button>
+            <div class="meaning">{zh}{explanation && <small>{explanation}</small>}</div>
+          </div>
+        </div>
+      )}
+    </div>
+    <div class="empty" hidden>没有匹配的词条</div>
+    <div class="turn">
+      <button class="prev" aria-label="上一页" disabled><ChevronLeft size={17}/>上一页</button>
+      <select class="page" aria-label="选择页码"></select>
+      <button class="next" aria-label="下一页">下一页<ChevronRight size={17}/></button>
+    </div>
+  </div>
+</section>
+<script>
+  for (const book of document.querySelectorAll<HTMLElement>('.wordbook')) {
+    const find = <T extends HTMLElement>(selector: string) => book.querySelector<T>(selector)!;
+    const words = Array.from(book.querySelectorAll<HTMLElement>('.word'));
+    const search = find<HTMLInputElement>('input');
+    const category = book.querySelector<HTMLSelectElement>('.category');
+    const quiz = find<HTMLButtonElement>('.quiz');
+    const page = find<HTMLSelectElement>('.page');
+    const prev = find<HTMLButtonElement>('.prev');
+    const next = find<HTMLButtonElement>('.next');
+    const size = Number(book.dataset.size);
+    let matches = words;
+    let current = 0;
+    let testing = false;
+
+    function display(index: number, scroll = false) {
+      current = index;
+      words.forEach(word => word.hidden = true);
+      matches.slice(index * size, (index + 1) * size).forEach((word, i) => {
+        word.hidden = false;
+        word.style.gridRow = String(i % (size/2) + 1);
+        word.style.gridColumn = i < size/2 ? '1' : '2';
+        word.classList.toggle('last-row', (i+1) % (size/2) === 0);
+        word.querySelector<HTMLElement>('.meaning')!.hidden = testing;
+        word.querySelector<HTMLElement>('.reveal')!.hidden = !testing;
+      });
+      page.selectedIndex = index;
+      prev.disabled = index === 0;
+      next.disabled = (index+1)*size >= matches.length;
+      if (scroll && book.getBoundingClientRect().top < 0) book.scrollIntoView({block: 'start'});
+    }
+    function filter() {
+      const query = search.value.trim().toLowerCase();
+      matches = words.filter(word => (!category?.value || word.dataset.category === category.value)
+        && [word.querySelector('.term'),word.querySelector('.meaning')].some(el => el!.textContent!.toLowerCase().includes(query)));
+      const count = Math.ceil(matches.length / size);
+      page.replaceChildren(...Array.from({length:count}, (_,i) => new Option((i+1)+' / '+count, String(i))));
+      find('.total').textContent = matches.length+' 词';
+      find('.empty').hidden = !!count;
+      find('.turn').hidden = !count;
+      display(0);
+    }
+    search.oninput = filter;
+    if (category) category.onchange = filter;
+    page.onchange = () => display(page.selectedIndex, true);
+    prev.onclick = () => display(current-1, true);
+    next.onclick = () => display(current+1, true);
+    quiz.onclick = () => {
+      testing = !testing;
+      quiz.setAttribute('aria-pressed', String(testing));
+      quiz.textContent = testing ? '显示中文' : '遮住中文';
+      display(current);
+    };
+    book.querySelectorAll<HTMLButtonElement>('.reveal').forEach(button => {
+      button.onclick = () => {
+        button.hidden = true;
+        (button.nextElementSibling as HTMLElement).hidden = false;
+      };
+    });
+    filter();
+  }
+</script>
+<style>
+  .wordbook { margin-block: 32px 46px; scroll-margin-top: 24px; }
+  .book-title, h2, label, .turn, .turn button { display: flex; align-items: center; gap: 10px; }
+  .book-title { flex-wrap: wrap; margin-bottom: 16px; }
+  h2 { margin: 0; font-size: 23px; scroll-margin-top: 24px; }
+  .total, .number { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  label, .quiz, select { border: 1px solid var(--line); border-radius: 10px; background: var(--leaf); padding: 8px 12px; font-size: 14px; }
+  label { margin-left: auto; color: var(--muted); }
+  input { width: 132px; color: var(--ink); }
+  .quiz[aria-pressed=true] { background: var(--wash); }
+  .category { margin-bottom: 14px; }
+  .paper { border-radius: 16px; border: 1px solid var(--line); background: var(--leaf); box-shadow: 0 3px var(--leaf),0 4px var(--line),0 7px var(--leaf),0 8px var(--line),0 14px 26px #361a540b; }
+  .entries { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 7%; padding: 10px 4%; background: linear-gradient(90deg, transparent 47%,#69328a0b 49.8%,var(--line) 50%,#69328a0b 50.2%,transparent 53%); }
+  .word { display: flex; padding: 13px 0; gap: 14px; align-items: baseline; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  .word.last-row { border: 0; }
+  .number { min-width: 24px; color: var(--accent); }
+  .term { font-size: 18px; font-weight: 670; line-height: 1.25; }
+  .term b { display: block; color: var(--accent); font-size: 20px; }
+  .meaning,.reveal { font-size: 15px; margin-top: 4px; color: var(--muted); line-height: 1.55; }
+  .meaning small { display: block; margin-top: 4px; opacity: 1; font-weight: 400; }
+  .reveal { color: var(--accent); text-decoration: underline dotted; text-underline-offset: 4px; }
+  .turn { border-top: 1px solid var(--line); padding: 12px 4%; justify-content: space-between; font-size: 14px; }
+  .turn button { gap: 4px; padding-block: 8px; }
+  .turn button:disabled { opacity: .45; cursor: default; }
+  select { cursor: pointer; }
+  .empty { padding: 30px; text-align: center; }
+  @media(max-width: 690px) {
+    .entries { display: block; background: none; padding: 0 6%; }
+    .word { padding: 11px 0; }
+    .term { font-size: 17px; }
+    .word.last-row { border-bottom: 1px solid var(--line); }
+    .book-title { display: grid; grid-template-columns: 1fr auto; }
+    label { margin: 0; min-width: 0; }
+    label :global(svg) { flex: none; }
+    input { width: 100%; min-width: 0; }
+    .total { text-align: right; }
+    .turn select { padding-inline: 6px; }
+  }
+</style>
