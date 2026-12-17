@@ -2,7 +2,10 @@
 site/
 
 # Local ML experiment output (published pages live in docs/results/docs/)
-docs/mk/results
+# Local ML experiment outputs
+docs/mk/results/CW4/
+docs/mk/results/ECG/
+docs/mk/results/EMG/
 
 # Python caches, test output, and tooling
 __pycache__/
