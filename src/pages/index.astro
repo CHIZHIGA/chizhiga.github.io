@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Github from 'lucide-astro/Github';
 import Header from '../Header.astro';
+import Appearance from '../Appearance.astro';
 import ArrowDown from 'lucide-astro/ArrowDown';
 import ArrowUp from 'lucide-astro/ArrowUp';
 import ArrowUpRight from 'lucide-astro/ArrowUpRight';
@@ -52,7 +53,7 @@ const notes = [
     <meta name="description" content="Zhenggang Chen, algorithm engineer in Hangzhou. Medical robotics, wearable sensors, machine learning and hiking." />
     <link rel="icon" href="/summit.svg" />
     <title>Zhenggang Chen · George</title>
-    <script is:inline>document.documentElement.classList.toggle('dark', sessionStorage.getItem('theme') === 'dark')</script>
+    <Appearance/>
   </head>
   <body>
     <main>

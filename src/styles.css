@@ -2,28 +2,51 @@
 @source "./pages";
 
 :root {
-  --ink: #102b40;
-  --paper: #f7fbfa;
+  --ink: #361a54;
+  --paper: #fbf9ff;
   --sky: #80ceff;
-  --accent: #ff6a30;
-  --line: color-mix(in srgb, currentColor 20%, transparent);
+  --accent: #7832be;
+  --line: #dfd5eb;
+  --leaf: white;
+  --muted: #6f6083;
+  --wash: #f0e7ff;
   color: var(--ink);
   background: var(--paper);
   font-family: 'DM Sans Variable', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   scroll-behavior: smooth;
 }
 :root.dark {
+  --ink: #f5edff;
+  --paper: #191426;
+  --sky: #000c28;
+  --accent: #ddbdff;
+  --leaf: #241d35;
+  --muted: #c1b3d7;
+  --wash: #37284b;
+  --line: #493b60;
+  color-scheme: dark;
+}
+:root[data-palette="blue"] {
+  --ink: #102b40;
+  --paper: #f7fbfa;
+  --accent: #096380;
+  --line: #d0e2e9;
+  --muted: #476678;
+  --wash: #def3fa;
+}
+:root.dark[data-palette="blue"] {
   --ink: #eff8ff;
   --paper: #071429;
-  --sky: #000c28;
-  --accent: #ff9a5e;
-  color-scheme: dark;
+  --leaf: #14243d;
+  --accent: #80daff;
+  --line: #354a66;
+  --muted: #b2cbdf;
+  --wash: #1b3653;
 }
 button, a { cursor: pointer; touch-action: manipulation; }
 button, a, .night, .scene, #home { transition: color .25s, background-color .5s, opacity .65s, transform .3s; }
-button:hover, a:hover { color: #0c6383; }
-.dark :is(button,a):hover { color: #80daff; }
-:focus-visible { outline: 3px solid #ec7032; outline-offset: 5px; }
+button:hover, a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
 #home { height: 100svh; min-height: 640px; background: var(--sky); }
 .frame { width: min(85%, 1500px); margin-inline: auto; }
 .scene, .scene img, #home::after, .lights { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

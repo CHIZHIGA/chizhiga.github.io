@@ -4,7 +4,7 @@ import anchor from 'markdown-it-anchor';
 const md = new MarkdownIt({ html: true }).use(anchor);
 const fence = md.renderer.rules.fence;
 md.renderer.rules.fence = (tokens, i, ...args) => tokens[i].info.trim() === 'mermaid'
-  ? '<pre class="mermaid">' + md.utils.escapeHtml(tokens[i].content) + '</pre>'
+  ? '<figure class="flow"><div class="mermaid">' + md.utils.escapeHtml(tokens[i].content) + '</div></figure>'
   : fence(tokens, i, ...args);
 
 const standards = {
@@ -20,6 +20,42 @@ export const groups = [
 ];
 const sources = import.meta.glob(['../docs/index.md','../docs/about/**/*.md','../docs/mk/results/docs/*.md','../docs/mk/study_records/**/*.md'],
   { eager: true, query: '?raw', import: 'default' });
+
+// A vocabulary chapter can contain several subtables, e.g. the AI standard.
+function chapterBlocks(tokens) {
+  const blocks = [];
+  const render = slice => blocks.push({ html: md.renderer.render(slice, md.options, {}) });
+  let start = 0;
+  for (let i = 0; i < tokens.length; i++) {
+    const heading = tokens[i];
+    if (heading.type !== 'heading_open' || heading.tag !== 'h2') continue;
+    const title = tokens[i+1].content;
+    if (!['术语', '简称'].includes(title)) continue;
+    render(tokens.slice(start, i));
+    const entries = [];
+    let category = '';
+    let cells = [];
+    let j = i + 3;
+    for (; j < tokens.length; j++) {
+      const token = tokens[j];
+      if (token.type === 'heading_open') {
+        if (token.tag === 'h2') break;
+        category = tokens[j+1].content;
+      }
+      if (token.type === 'tr_open') cells = [];
+      if (token.type === 'td_open') cells.push(tokens[j+1].content.replaceAll('**', ''));
+      if (token.type === 'tr_close' && cells.length) {
+        const [abbr, zh, en, explanation] = cells.length === 2 ? ['', ...cells] : cells;
+        entries.push({ abbr, zh, en, explanation, category });
+      }
+    }
+    blocks.push({ book: { entries, title, id: heading.attrGet('id') } });
+    start = j;
+    i = j - 1;
+  }
+  render(tokens.slice(start));
+  return blocks;
+}
 
 export const articles = Object.entries(sources).map(([path, source]) => {
   const file = path.slice('../docs/'.length);
@@ -44,5 +80,5 @@ export const articles = Object.entries(sources).map(([path, source]) => {
     }
   }
   return { slug, href: '/' + slug + '/', group, title, toc, source,
-    html: md.renderer.render(tokens, md.options, {}) };
+    blocks: standard ? chapterBlocks(tokens) : [{ html: md.renderer.render(tokens, md.options, {}) }] };
 }).sort((a,b) => a.group - b.group || a.slug.localeCompare(b.slug));

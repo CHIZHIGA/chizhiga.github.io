@@ -1,0 +1,5 @@
+<script is:inline>
+  const html = document.documentElement;
+  html.classList.toggle('dark', sessionStorage.getItem('theme') === 'dark');
+  html.dataset.palette = localStorage.getItem('palette') === 'blue' ? 'blue' : 'purple';
+</script>
